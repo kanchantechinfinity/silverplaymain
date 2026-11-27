@@ -1,7 +1,8 @@
 {%- comment -%}
-  "The Archive Silver Treasure" — a fanned collage of flip cards.
-  Front: the collection's own image + its Devanagari name (collection metafield
-  custom.deva_title). Back: the collection's first product shot + a shop link.
+  "The Archive Silver Treasure" — heading on one line, flip cards in a 4 x 2 grid.
+  Front: the block's own front image (it carries its own Devanagari + name), or the
+  legacy collection image + overlay text. Back: the collection's first product shot
+  + a shop link (unchanged).
 {%- endcomment -%}
 <section class="heritage-sec sec">
   {% render 'heritage-bg',
@@ -9,15 +10,15 @@
     fallback: 'heritage-mandala-corner.jpg',
     wash: section.settings.wash %}
 
-  <div class="wrap archive__layout">
+  <div class="wrap archive__layout archive__layout--grid">
     <div class="archive__text">
       <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
       <h2 data-reveal="none">
         {%- assign words = section.settings.heading | split: ' ' -%}
         {%- for w in words -%}
-          <span class="split__mask" style="display:block">
+          <span class="split__mask" style="display:inline-block">
             <span class="split__unit" style="transition-delay: {{ forloop.index0 | times: 0.08 }}s">{{ w }}</span>
-          </span>
+          </span>{% unless forloop.last %} {% endunless %}
         {%- endfor -%}
       </h2>
       {%- if section.settings.cta_label != blank -%}
@@ -34,6 +35,10 @@
         {%- liquid
           assign col = collections[block.settings.collection]
           assign front = block.settings.image
+          assign has_custom = false
+          if front != blank
+            assign has_custom = true
+          endif
           assign front_asset = blank
           if front == blank
             case forloop.index
@@ -68,15 +73,17 @@
                 {%- if front_asset != blank -%}
                   <img src="{{ front_asset | asset_url }}" alt="{{ col.title | escape }}" loading="lazy" decoding="async" width="800" height="1200">
                 {%- elsif front -%}
-                  <img src="{{ front | image_url: width: 800 }}" alt="{{ col.title | escape }}" loading="lazy" decoding="async" width="800" height="1000">
+                  <img src="{{ front | image_url: width: 800 }}" alt="{{ block.settings.title | default: col.title | escape }}" loading="lazy" decoding="async" width="800" height="1200">
                 {%- else -%}
                   <img src="{{ 'archive-balcony.jpg' | asset_url }}" alt="" loading="lazy" decoding="async" width="1600" height="1067">
                 {%- endif -%}
-                <span class="flipcard__scrim" aria-hidden="true"></span>
-                <div class="flipcard__body">
-                  {%- if deva != blank -%}<p class="flipcard__deva">{{ deva }}</p>{%- endif -%}
-                  <p class="flipcard__name">{{ block.settings.title | default: col.title }}</p>
-                </div>
+                {%- unless has_custom -%}
+                  <span class="flipcard__scrim" aria-hidden="true"></span>
+                  <div class="flipcard__body">
+                    {%- if deva != blank -%}<p class="flipcard__deva">{{ deva }}</p>{%- endif -%}
+                    <p class="flipcard__name">{{ block.settings.title | default: col.title }}</p>
+                  </div>
+                {%- endunless -%}
               </div>
               <div class="flipcard__face flipcard__face--back">
                 {%- if back -%}
@@ -97,13 +104,25 @@
   </div>
 </section>
 
+<style>
+  .archive__layout.archive__layout--grid { flex-direction: column; align-items: stretch; gap: 2rem; }
+  .archive__layout--grid .archive__text { width: auto; padding-top: 0; text-align: center; }
+  .archive__layout--grid .archive__text h2 { font-size: clamp(1.9rem, 4.2vw, 3.325rem); }
+  @media (min-width: 768px) { .archive__layout--grid .archive__text h2 { white-space: nowrap; } }
+  .archive__layout--grid .collage { flex: none; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  @media (min-width: 1024px) { .archive__layout--grid .collage { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; } }
+  .archive__layout--grid .collage__slot,
+  .archive__layout--grid .collage__slot:nth-child(n) { transform: none; }
+  .archive__layout--grid .flipcard { aspect-ratio: 2 / 3; max-width: none; }
+</style>
+
 {% schema %}
 {
   "name": "Archive Silver Treasure",
   "tag": "section",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Heritage" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "The Archive Silver Treasure", "info": "Each word animates in on its own line." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Archive Silver Treasure", "info": "Shown on one line above the cards." },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop The Collection" },
     { "type": "url", "id": "cta_url", "label": "Button link" },
     { "type": "text", "id": "card_cta", "label": "Card link label", "default": "Shop The Collection" },
@@ -119,7 +138,8 @@
         { "type": "text", "id": "title", "label": "Title override" },
         { "type": "text", "id": "devanagari", "label": "Devanagari name",
           "info": "Leave blank to use the collection's custom.deva_title metafield." },
-        { "type": "image_picker", "id": "image", "label": "Front image override" }
+        { "type": "image_picker", "id": "image", "label": "Front image override",
+          "info": "800 x 1200. If set, the image's own text is used and no overlay text is added." }
       ]
     }
   ],

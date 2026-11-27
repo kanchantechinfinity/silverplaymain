@@ -204,7 +204,8 @@
           "settings": {
             "collection": "huggies-and-hoop",
             "title": "Hoops",
-            "devanagari": "बाली"
+            "devanagari": "बाली",
+            "image": "shopify://shop_images/archive-front-hoops.jpg"
           }
         },
         "h2": {
@@ -212,7 +213,8 @@
           "settings": {
             "collection": "studs",
             "title": "Studs",
-            "devanagari": "टॉप्स"
+            "devanagari": "टॉप्स",
+            "image": "shopify://shop_images/archive-front-studs.jpg"
           }
         },
         "h3": {
@@ -220,7 +222,8 @@
           "settings": {
             "collection": "drop-and-dangle-earings",
             "title": "Drop Earrings",
-            "devanagari": "बूंदे"
+            "devanagari": "बूंदे",
+            "image": "shopify://shop_images/archive-front-drop-earrings.jpg"
           }
         },
         "h4": {
@@ -228,7 +231,8 @@
           "settings": {
             "collection": "minimalistic-and-delicate",
             "title": "Minimalist Earrings",
-            "devanagari": "सादगी"
+            "devanagari": "सादगी",
+            "image": "shopify://shop_images/archive-front-minimalist.jpg"
           }
         },
         "h5": {
@@ -236,7 +240,8 @@
           "settings": {
             "collection": "designer-statement-earrings",
             "title": "Designer Statement Earrings",
-            "devanagari": "शान"
+            "devanagari": "शान",
+            "image": "shopify://shop_images/archive-front-designer-statement.jpg"
           }
         },
         "h6": {
@@ -244,7 +249,26 @@
           "settings": {
             "collection": "meenakari",
             "title": "Meenakari",
-            "devanagari": "मीनाकारी"
+            "devanagari": "मीनाकारी",
+            "image": "shopify://shop_images/archive-front-meenakari.jpg"
+          }
+        },
+        "h7": {
+          "type": "tile",
+          "settings": {
+            "collection": "semi-precious-gemstone-earings",
+            "title": "Gemstone",
+            "devanagari": "रत्न",
+            "image": "shopify://shop_images/archive-front-gemstone.webp"
+          }
+        },
+        "h8": {
+          "type": "tile",
+          "settings": {
+            "collection": "jhumka-earrings",
+            "title": "Jhumka",
+            "devanagari": "झुमका",
+            "image": "shopify://shop_images/archive-front-jhumka.jpg"
           }
         }
       },
@@ -254,7 +278,9 @@
         "h3",
         "h4",
         "h5",
-        "h6"
+        "h6",
+        "h7",
+        "h8"
       ],
       "settings": {
         "eyebrow": "Heritage",
