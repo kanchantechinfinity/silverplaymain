@@ -274,13 +274,13 @@
       },
       "block_order": [
         "h1",
-        "h2",
-        "h3",
         "h4",
+        "h2",
         "h5",
+        "h3",
+        "h8",
         "h6",
-        "h7",
-        "h8"
+        "h7"
       ],
       "settings": {
         "eyebrow": "Heritage",
