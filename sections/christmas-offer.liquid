@@ -8,6 +8,11 @@
   assign earr = collections[section.settings.collection_b]
 -%}
 <style>
+.xo-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2.5rem; }
+.xo-hero__text { text-align: center; }
+.xo-hero__photo { position: relative; margin: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(230,196,119,.6), 0 18px 40px rgba(0,0,0,.35); }
+.xo-hero__photo img { display: block; width: 100%; height: auto; aspect-ratio: 8/9; object-fit: cover; }
+@media (max-width: 899px) { .xo-hero__grid { grid-template-columns: 1fr; gap: 1.6rem; } .xo-hero__photo { max-width: 22rem; margin-inline: auto; } }
 .xo-hero { position: relative; overflow: hidden; text-align: center; padding: 9rem 0 4.5rem; color: #f6efe0;
   background: radial-gradient(ellipse at 50% 0%, rgba(230,196,119,.28), transparent 60%), linear-gradient(180deg, #0f2c1f 0%, #143a29 55%, #1a4a34 100%); }
 .xo-hero::before, .xo-hero::after { content: ""; position: absolute; top: 0; bottom: 0; width: 38px; pointer-events: none;
@@ -37,7 +42,8 @@
 </style>
 
 <section class="xo-hero on-dark" data-page-hero>
-  <div class="wrap">
+  <div class="wrap xo-hero__grid">
+   <div class="xo-hero__text">
     <p class="xo-hero__eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
     <h1 class="xo-hero__title" data-reveal data-delay="0.05">{{ section.settings.heading }}</h1>
     <p class="xo-hero__off" data-reveal data-delay="0.1">{{ section.settings.big_text }}</p>
@@ -53,6 +59,8 @@
       </div>
     </div>
     <p class="xo-hero__note" data-reveal data-delay="0.24">{{ section.settings.note }}</p>
+   </div>
+   <figure class="xo-hero__photo" data-reveal data-delay="0.15"><img src="{{ 'xm-offer-photo.jpg' | asset_url }}" alt="Christmas gifts and tree at Silver Play" width="800" height="900" loading="eager"></figure>
   </div>
 </section>
 
