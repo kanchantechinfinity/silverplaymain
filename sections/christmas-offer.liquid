@@ -8,30 +8,49 @@
   assign earr = collections[section.settings.collection_b]
 -%}
 <style>
-.xo-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2.5rem; }
-.xo-hero__text { text-align: center; }
-.xo-hero__photo { position: relative; margin: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(230,196,119,.6), 0 18px 40px rgba(0,0,0,.35); }
-.xo-hero__photo img { display: block; width: 100%; height: auto; aspect-ratio: 8/9; object-fit: cover; }
-@media (max-width: 899px) { .xo-hero__grid { grid-template-columns: 1fr; gap: 1.6rem; } .xo-hero__photo { max-width: 22rem; margin-inline: auto; } }
-.xo-hero { position: relative; overflow: hidden; text-align: center; padding: 9rem 0 4.5rem; color: #f6efe0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(230,196,119,.28), transparent 60%), linear-gradient(180deg, #0f2c1f 0%, #143a29 55%, #1a4a34 100%); }
-.xo-hero::before, .xo-hero::after { content: ""; position: absolute; top: 0; bottom: 0; width: 38px; pointer-events: none;
-  background: repeating-linear-gradient(180deg, #8c1d26 0 14px, #143a29 14px 28px); opacity: .9; }
-.xo-hero::before { left: 0; } .xo-hero::after { right: 0; }
+.xo-hero { position: relative; overflow: hidden; color: #f6efe0; padding: 10.5rem 0 4.5rem;
+  background: linear-gradient(90deg, rgba(10,32,22,.96) 0%, rgba(14,44,31,.88) 48%, rgba(14,44,31,.55) 100%), url({{ 'xm-offer-photo.jpg' | asset_url }}) center / cover no-repeat, #0f2c1f; }
+.xo-hero::before, .xo-hero::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(45deg, #8c1d26 0 12px, #143a29 12px 24px); }
+.xo-hero::before { top: 0; } .xo-hero::after { bottom: 0; }
+.xo-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 3rem; }
+.xo-hero__text { text-align: left; }
 .xo-hero__eyebrow { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #e6c477; }
-.xo-hero__title { margin: .6rem auto 0; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.05; color: #f6efe0; }
-.xo-hero__off { margin: .8rem 0 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: clamp(3rem, 9vw, 6rem); line-height: 1;
+.xo-hero__title { margin: .7rem 0 0; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.1; color: #f6efe0; text-wrap: balance; }
+.xo-hero__off { margin: .6rem 0 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: clamp(3.2rem, 9vw, 6.2rem); line-height: 1;
   background: linear-gradient(180deg, #fff3c4 0%, #e6c477 45%, #b8862e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.xo-hero__sub { margin-top: .5rem; font-size: 1.25rem; color: #f6efe0; }
-.xo-hero__dates { margin-top: .35rem; font-style: italic; color: #e6c477; }
-.xo-hero__note { margin: 1rem auto 0; max-width: 34rem; font-size: .95rem; color: rgba(246,239,224,.82); }
-.xo-cd { margin: 1.6rem auto 0; display: inline-block; }
-.xo-cd__label { font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: #e6c477; margin-bottom: .5rem; }
-.xo-cd__cells { display: flex; gap: .6rem; justify-content: center; }
-.xo-cd__cells span { min-width: 4.2rem; padding: .6rem .4rem; border: 1px solid rgba(230,196,119,.55); border-radius: 4px; background: rgba(0,0,0,.18); }
-.xo-cd__cells b { display: block; font-size: 1.6rem; color: #f6efe0; font-weight: 600; }
-.xo-cd__cells i { display: block; font-style: normal; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: #e6c477; }
-.xo-sec { background: #f6efe0; padding: 4rem 0; position: relative; }
+.xo-hero__sub { margin-top: .6rem; font-size: 1.3rem; color: #f6efe0; }
+.xo-hero__dates { margin-top: .3rem; font-style: italic; color: #e6c477; }
+.xo-cd { margin: 1.6rem 0 0; }
+.xo-cd__label { font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: #e6c477; margin-bottom: .5rem; }
+.xo-cd__cells { display: flex; gap: .55rem; }
+.xo-cd__cells span { min-width: 4.1rem; padding: .55rem .4rem; text-align: center; border: 1px solid rgba(230,196,119,.5); border-radius: 4px; background: rgba(0,0,0,.25); }
+.xo-cd__cells b { display: block; font-size: 1.55rem; color: #f6efe0; font-weight: 600; }
+.xo-cd__cells i { display: block; font-style: normal; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: #e6c477; }
+.xo-hero__actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.xo-btn { display: inline-block; padding: .95rem 1.8rem; background: #8c1d26; color: #fff !important; text-decoration: none; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(230,196,119,.75); }
+.xo-btn:hover { background: #a3252f; }
+.xo-btn--ghost { background: transparent; }
+.xo-hero__note { margin-top: 1rem; font-size: .9rem; color: rgba(246,239,224,.8); }
+.xo-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; align-items: end; }
+.xo-trio__item { display: block; text-decoration: none; color: #f6efe0; }
+.xo-trio__item:nth-child(2) { transform: translateY(-1.6rem); }
+.xo-trio__img { display: block; aspect-ratio: 3/4; border-radius: 999px 999px 10px 10px; overflow: hidden; border: 1.5px solid #e6c477; box-shadow: 0 16px 34px rgba(0,0,0,.4); background: #1a4a34; }
+.xo-trio__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xo-trio__name { display: block; margin-top: .55rem; font-size: .8rem; line-height: 1.3; text-align: center; }
+.xo-trio__price { display: block; text-align: center; font-size: .8rem; color: #e6c477; }
+@media (max-width: 899px) {
+  .xo-hero { padding: 9.5rem 0 3rem; background: linear-gradient(180deg, rgba(10,32,22,.94) 0%, rgba(14,44,31,.86) 100%), url({{ 'xm-offer-photo.jpg' | asset_url }}) center / cover no-repeat, #0f2c1f; }
+  .xo-hero__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .xo-hero__text { text-align: center; }
+  .xo-cd__cells, .xo-hero__actions { justify-content: center; }
+  .xo-hero__title { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+  .xo-cd__cells span { min-width: 3.5rem; }
+  .xo-trio { gap: .6rem; }
+  .xo-trio__item:nth-child(2) { transform: none; }
+  .xo-trio__name { font-size: .7rem; }
+}
+.xo-sec { scroll-margin-top: 6rem; background: #f6efe0; padding: 4rem 0; position: relative; }
 .xo-sec--alt { background: #efe3c8; }
 .xo-sec__head { text-align: center; }
 .xo-sec__head .eyebrow { color: #8c1d26; }
@@ -43,29 +62,43 @@
 
 <section class="xo-hero on-dark" data-page-hero>
   <div class="wrap xo-hero__grid">
-   <div class="xo-hero__text">
-    <p class="xo-hero__eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
-    <h1 class="xo-hero__title" data-reveal data-delay="0.05">{{ section.settings.heading }}</h1>
-    <p class="xo-hero__off" data-reveal data-delay="0.1">{{ section.settings.big_text }}</p>
-    <p class="xo-hero__sub" data-reveal data-delay="0.14">{{ section.settings.sub_text }}</p>
-    <p class="xo-hero__dates" data-reveal data-delay="0.16">{{ section.settings.dates }}</p>
-    <div class="xo-cd" data-countdown="1799000999" data-reveal data-delay="0.2">
-      <p class="xo-cd__label">Offer ends in</p>
-      <div class="xo-cd__cells">
-        <span><b data-cd="d">--</b><i>Days</i></span>
-        <span><b data-cd="h">--</b><i>Hrs</i></span>
-        <span><b data-cd="m">--</b><i>Min</i></span>
-        <span><b data-cd="s">--</b><i>Sec</i></span>
+    <div class="xo-hero__text">
+      <p class="xo-hero__eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      <h1 class="xo-hero__title" data-reveal data-delay="0.05">{{ section.settings.heading }}</h1>
+      <p class="xo-hero__off" data-reveal data-delay="0.1">{{ section.settings.big_text }}</p>
+      <p class="xo-hero__sub" data-reveal data-delay="0.14">{{ section.settings.sub_text }}</p>
+      <p class="xo-hero__dates" data-reveal data-delay="0.16">{{ section.settings.dates }}</p>
+      <div class="xo-cd" data-countdown="1799000999" data-reveal data-delay="0.2">
+        <p class="xo-cd__label">Offer ends in</p>
+        <div class="xo-cd__cells">
+          <span><b data-cd="d">--</b><i>Days</i></span>
+          <span><b data-cd="h">--</b><i>Hrs</i></span>
+          <span><b data-cd="m">--</b><i>Min</i></span>
+          <span><b data-cd="s">--</b><i>Sec</i></span>
+        </div>
       </div>
+      <div class="xo-hero__actions" data-reveal data-delay="0.24">
+        <a href="#xo-necklaces" class="xo-btn">Shop necklaces</a>
+        <a href="#xo-earrings" class="xo-btn xo-btn--ghost">Shop earrings</a>
+      </div>
+      <p class="xo-hero__note" data-reveal data-delay="0.28">{{ section.settings.note }}</p>
     </div>
-    <p class="xo-hero__note" data-reveal data-delay="0.24">{{ section.settings.note }}</p>
-   </div>
-   <figure class="xo-hero__photo" data-reveal data-delay="0.15"><img src="{{ 'xm-offer-photo.jpg' | asset_url }}" alt="Christmas tree with warm lights" width="800" height="900" loading="eager"></figure>
+    {%- if neck != blank and neck.products.size > 0 -%}
+    <div class="xo-trio" data-reveal data-delay="0.15">
+      {%- for product in neck.products limit: 3 -%}
+        <a class="xo-trio__item" href="{{ product.url }}">
+          <span class="xo-trio__img"><img src="{{ product.featured_media | image_url: width: 500, height: 667, crop: 'center' }}" alt="{{ product.title | escape }}" width="500" height="667" loading="eager"></span>
+          <span class="xo-trio__name">{{ product.title | truncate: 34 }}</span>
+          <span class="xo-trio__price">{{ product.price | money }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
   </div>
 </section>
 
 {%- if neck != blank and neck.products.size > 0 -%}
-<section class="xo-sec">
+<section class="xo-sec" id="xo-necklaces">
   <div class="wrap">
     <div class="xo-sec__head">
       <p class="eyebrow">New this Christmas</p>
@@ -83,7 +116,7 @@
 {%- endif -%}
 
 {%- if earr != blank and earr.products.size > 0 -%}
-<section class="xo-sec xo-sec--alt">
+<section class="xo-sec xo-sec--alt" id="xo-earrings">
   <div class="wrap">
     <div class="xo-sec__head">
       <p class="eyebrow">Gifts to unwrap</p>
