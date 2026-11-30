@@ -1,0 +1,121 @@
+{%- comment -%}
+  Christmas 2026 decoration: falling snow on every page, a greeting pill in the
+  home hero, and a once-per-visit Merry Christmas pop-up with a tree on the
+  home page. Switch off by removing the `render 'christmas'` line (and the
+  christmas.css link) in layout/theme.liquid.
+{%- endcomment -%}
+<style>
+/* Snow: softer, more natural flakes in three depths, above the header too */
+.xm-snow { z-index: 60; }
+.xm-snow i {
+  background: radial-gradient(circle at 38% 36%, #fff 0%, rgba(255,255,255,.92) 45%, rgba(236,244,252,.55) 100%);
+  box-shadow: 0 0 5px 1px rgba(255,255,255,.95), 0 0 0 1px rgba(140,175,205,.28), 0 1px 6px rgba(90,130,170,.35);
+}
+.xm-snow i.xm-far { filter: blur(.6px); box-shadow: 0 0 3px rgba(255,255,255,.9), 0 0 0 1px rgba(140,175,205,.22); }
+.xm-snow i.xm-near { filter: blur(1.4px); box-shadow: 0 0 10px 2px rgba(255,255,255,.95), 0 2px 10px rgba(90,130,170,.4); }
+
+/* Snow cap on top of the footer, with a tree on each side (desktop) */
+.footer { position: relative; z-index: 5; overflow-x: clip; overflow-y: visible; }
+.footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 26px; z-index: 2; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='26' viewBox='0 0 220 26'%3E%3Cpath d='M0 0H220V8Q205 8 198 15Q190 24 176 15Q166 8 150 12Q136 17 124 22Q112 26 100 17Q90 9 74 12Q60 15 50 22Q40 26 28 16Q18 8 0 10Z' fill='%23f6f9fc'/%3E%3C/svg%3E") repeat-x top left / 220px 26px;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.18));
+}
+.footer.grain::after, .footer::after {
+  opacity: 1; mix-blend-mode: normal;
+  content: ""; position: absolute; left: 0.6%; right: 0.6%; top: -88px; height: 110px; z-index: 3; pointer-events: none;
+  background: url({{ 'xm-tree.svg' | asset_url | json }}) no-repeat left bottom / auto 100%, url({{ 'xm-tree.svg' | asset_url | json }}) no-repeat right bottom / auto 100%;
+  transform: translateY(-4px);
+}
+@media (max-width: 767px) { .footer::after { display: none; } }
+
+/* Pop-up */
+.xm-pop { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(14, 28, 20, .62); backdrop-filter: blur(3px); }
+.xm-pop.is-open { display: flex; animation: xm-fade .35s ease both; }
+.xm-pop__card {
+  position: relative; width: min(440px, 100%); max-height: 94vh; overflow: auto; text-align: center; padding: 26px 26px 24px;
+  background: linear-gradient(180deg, #fbf6e8, #f2e8d0); color: #241a10; border-radius: 6px;
+  border: 1px solid #d8b466; box-shadow: 0 0 0 5px #fbf6e8, 0 0 0 6px #d8b466, 0 24px 60px rgba(0,0,0,.45);
+  animation: xm-rise .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.xm-pop__card::before, .xm-pop__card::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(45deg, #8c1d26 0 12px, #143a29 12px 24px); }
+.xm-pop__card::before { top: 0; } .xm-pop__card::after { bottom: 0; }
+.xm-pop__x { position: absolute; top: 14px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(36,26,16,.08); color: #241a10; font-size: 22px; line-height: 1; cursor: pointer; }
+.xm-pop__x:hover { background: rgba(36,26,16,.16); }
+.xm-pop__tree { display: block; width: 120px; height: auto; margin: 6px auto 4px; filter: drop-shadow(0 6px 8px rgba(20,58,41,.25)); }
+.xm-pop__eyebrow { margin: 0 0 4px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: #8c1d26; font-weight: 600; }
+.xm-pop__title { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 34px; line-height: 1.1; font-weight: 600; color: #143a29; }
+.xm-pop__text { margin: 0 auto 16px; max-width: 320px; font-size: 14.5px; line-height: 1.55; color: #3d2f20; }
+.xm-pop__cta { display: inline-block; padding: 13px 28px; background: #8c1d26; color: #fff !important; text-decoration: none; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(230,196,119,.7); }
+.xm-pop__cta:hover { background: #a3252f; }
+.xm-pop__skip { display: block; margin: 12px auto 0; background: none; border: 0; color: #6b5a44; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+@keyframes xm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xm-rise { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .xm-pop.is-open, .xm-pop__card { animation: none; } }
+@media (max-width: 480px) { .xm-pop__title { font-size: 29px; } .xm-pop__tree { width: 96px; } .xm-pop__card { padding: 22px 18px 20px; } }
+</style>
+<div class="xm-snow" data-xm-snow aria-hidden="true"></div>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.querySelector('[data-xm-snow]');
+  if (!box) return;
+  var n = window.innerWidth < 768 ? 55 : 120;
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < n; i++) {
+    var f = document.createElement('i');
+    var r = Math.random();
+    var depth = r < 0.45 ? 'xm-far' : r < 0.85 ? '' : 'xm-near';
+    var s = depth === 'xm-far' ? Math.random() * 2.5 + 2 : depth === 'xm-near' ? Math.random() * 6 + 9 : Math.random() * 3 + 4.5;
+    var dur = depth === 'xm-far' ? Math.random() * 8 + 16 : depth === 'xm-near' ? Math.random() * 3 + 6 : Math.random() * 5 + 10;
+    if (depth) f.className = depth;
+    f.style.cssText =
+      'left:' + (Math.random() * 100).toFixed(1) + '%;' +
+      'width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;' +
+      'opacity:' + (depth === 'xm-far' ? Math.random() * 0.3 + 0.5 : Math.random() * 0.2 + 0.8).toFixed(2) + ';' +
+      'animation-duration:' + dur.toFixed(1) + 's,' + (Math.random() * 3 + 3).toFixed(1) + 's;' +
+      'animation-delay:-' + (Math.random() * dur).toFixed(1) + 's,-' + (Math.random() * 5).toFixed(1) + 's';
+    frag.appendChild(f);
+  }
+  box.appendChild(frag);
+})();
+{%- if template.name == 'index' %}
+(function () {
+  function add() {
+    var st = document.querySelector('.cinehero__stage');
+    if (!st || st.querySelector('.xm-hero-greet')) return;
+    var a = document.createElement('a');
+    a.className = 'xm-hero-greet';
+    a.href = '/collections/gift-collection';
+    a.innerHTML = '<span aria-hidden="true">&#10052;</span> <b>Merry Christmas</b> <i>Gift something silver</i> <em>&rarr;</em>';
+    st.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
+(function () {
+  var pop = document.querySelector('[data-xm-pop]');
+  if (!pop) return;
+  var KEY = 'xm-pop-2026', seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen && location.search.indexOf('xmpopup') < 0) return;
+  var last;
+  function close() {
+    pop.classList.remove('is-open'); pop.setAttribute('aria-hidden', 'true');
+    document.removeEventListener('keydown', key);
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    if (last && last.focus) last.focus();
+  }
+  function key(e) { if (e.key === 'Escape') close(); }
+  function open() {
+    last = document.activeElement;
+    pop.classList.add('is-open'); pop.setAttribute('aria-hidden', 'false');
+    document.addEventListener('keydown', key);
+    var x = pop.querySelector('.xm-pop__x'); if (x) x.focus();
+  }
+  pop.addEventListener('click', function (e) {
+    if (e.target === pop || e.target.closest('[data-xm-close]')) close();
+  });
+  setTimeout(open, 1800);
+})();
+{%- endif %}
+</script>

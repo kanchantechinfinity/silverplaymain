@@ -12,6 +12,21 @@
     "hero": {
       "type": "cinematic-hero",
       "blocks": {
+        "slide_xmas26": {
+          "type": "slide",
+          "settings": {
+            "asset_desktop": "xm-banner-desktop.jpg",
+            "asset_mobile": "xm-banner-mobile.jpg",
+            "alt": "Christmas at Silver Play: 10% off all earrings and necklaces",
+            "link_url": "/pages/christmas-offer",
+            "image_position": "",
+            "devanagari": "",
+            "heading": "",
+            "subtitle": "",
+            "cta_label": "",
+            "cta_url": ""
+          }
+        },
         "slide_pjyYkX": {
           "type": "slide",
           "settings": {
@@ -42,6 +57,7 @@
         }
       },
       "block_order": [
+        "slide_xmas26",
         "slide_pjyYkX",
         "slide_r4937i"
       ],

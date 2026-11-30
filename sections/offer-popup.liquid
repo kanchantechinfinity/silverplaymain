@@ -24,7 +24,7 @@
       <button type="button" class="opop__x" data-opop-close aria-label="Close offer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
 
       {%- if use_royal -%}
-        <a href="{{ pop_url }}" class="opop__media"><img src="{{ 'hamper-photo-25.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy" width="720" height="720"></a>
+        <a href="{{ pop_url }}" class="opop__media"><img src="{{ 'xm-banner-desktop.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"></a>
       {%- elsif img_d != blank -%}
         <a href="{{ pop_url }}" class="opop__media">
           <picture>
@@ -34,8 +34,7 @@
         </a>
       {%- endif -%}
       <div class="opop__body">
-        <svg class="opop__diya" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path class="opop__flame" d="M24 2c5 7 7 11 7 16a7 7 0 0 1-14 0c0-5 2-9 7-16z" fill="#f5b942"/><path d="M24 9c2.5 4 3.5 6 3.5 8.5a3.5 3.5 0 0 1-7 0c0-2.5 1-4.5 3.5-8.5z" fill="#fff1bd"/><path d="M3 25h42c0 10-9 17-21 17S3 35 3 25z" fill="#d9b25f"/><path d="M3 25h42" stroke="#7a521a" stroke-width="1.4"/><path d="M14 42h20l-2 4H16z" fill="#8a5c1a"/></svg>
-        <p class="opop__eyebrow">{% if camp_name != blank %}{{ camp_name }}{% else %}{{ section.settings.heading }}{% endif %}</p>
+        <p class="opop__eyebrow">{% if camp_name != blank %}{{ camp_name }}{% else %}Christmas at Silver Play{% endif %}</p>
         <h2 class="opop__title">{% if camp_title != blank %}{{ camp_title }}{% else %}{{ section.settings.heading }}{% endif %}</h2>
         {%- if camp != '' -%}
           <ul class="opop__tiers">

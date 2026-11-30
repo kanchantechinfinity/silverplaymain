@@ -128,13 +128,13 @@
         "type": "offer-popup",
         "settings": {
           "enabled": true,
-          "always": false,
+          "always": true,
           "use_royal_photo": true,
           "image_desktop": "shopify://shop_images/b6fd34fc-2cbb-4e88-90ac-4c8a78a0d683.png",
-          "heading": "Diwali Offers",
-          "text": "Festive silver, gifting hampers and offers, made for Diwali.",
-          "button_label": "Shop the offer",
-          "button_url": "shopify://collections/99-9-coin-shagun",
+          "heading": "10% off",
+          "text": "10% off all earrings & necklaces. 1 Dec 2026 to 3 Jan 2027. No code needed.",
+          "button_label": "Shop Christmas",
+          "button_url": "/pages/christmas-offer",
           "delay": 3,
           "frequency": "day"
         }

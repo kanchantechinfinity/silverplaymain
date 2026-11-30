@@ -24,6 +24,12 @@
             assign s_m = block.settings.image_mobile | default: s_d
           -%}
           <div class="cinehero__slide{% if forloop.first %} is-active{% endif %}" data-cinehero-slide {{ block.shopify_attributes }}>
+            {%- if block.settings.asset_desktop != blank -%}
+            <picture>
+              <source media="(max-width: 767px)" srcset="{{ block.settings.asset_mobile | default: block.settings.asset_desktop | asset_url }}">
+              <img class="cinehero__video" src="{{ block.settings.asset_desktop | asset_url }}" alt="{{ block.settings.alt | escape }}" width="1600" height="900" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            </picture>
+            {%- else -%}
             <picture>
               {%- if s_m != blank -%}
                 <source media="(max-width: 767px)"
@@ -42,6 +48,7 @@
                 <img class="cinehero__video" src="{{ 'archive-balcony.jpg' | asset_url }}" alt="" width="1600" height="1000" loading="lazy">
               {%- endif -%}
             </picture>
+            {%- endif -%}
 
             {%- if block.settings.link_url != blank -%}
               {%- comment -%} Covers the whole slide so clicking anywhere on the banner navigates — sits below the button (a sibling, not nested inside it) so the button's own link still takes priority where the two overlap. {%- endcomment -%}
@@ -182,6 +189,9 @@
       "type": "slide",
       "name": "Slide",
       "settings": [
+        { "type": "text", "id": "asset_desktop", "label": "Theme asset filename — desktop (optional)", "info": "e.g. xm-banner-desktop.jpg. Overrides the image pickers." },
+        { "type": "text", "id": "asset_mobile", "label": "Theme asset filename — mobile (optional)" },
+        { "type": "text", "id": "alt", "label": "Alt text (for asset banners)" },
         { "type": "image_picker", "id": "image_desktop", "label": "Image — desktop",
           "info": "Fills the screen edge-to-edge (cropped to fit, like a cover photo) — use 2400 x 1350px (16:9). Keep any text baked into the image within the middle 80% width / 70% height so it never gets cropped on a different screen size." },
 {
