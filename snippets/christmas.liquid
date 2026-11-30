@@ -81,18 +81,6 @@
 })();
 {%- if template.name == 'index' %}
 (function () {
-  function add() {
-    var st = document.querySelector('.cinehero__stage');
-    if (!st || st.querySelector('.xm-hero-greet')) return;
-    var a = document.createElement('a');
-    a.className = 'xm-hero-greet';
-    a.href = '/collections/gift-collection';
-    a.innerHTML = '<span aria-hidden="true">&#10052;</span> <b>Merry Christmas</b> <i>Gift something silver</i> <em>&rarr;</em>';
-    st.appendChild(a);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
-})();
-(function () {
   var pop = document.querySelector('[data-xm-pop]');
   if (!pop) return;
   var KEY = 'xm-pop-2026', seen = false;
