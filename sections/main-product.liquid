@@ -13,7 +13,7 @@
 <script>setTimeout(function () { location.replace({{ routes.root_url | json }}); }, 1500);</script>
 {%- else -%}
 {%- if product.handle == 'diwali-hamper' -%}
-  {%- comment -%} The Diwali Hamper is sold through the "Choose your hamper" page; send visitors to the right hamper there. {%- endcomment -%}
+  {%- comment -%} The Festive Hamper is sold through the "Choose your hamper" page; send visitors to the right hamper there. {%- endcomment -%}
   {%- capture hp_map -%}{% render 'hamper-search', mode: 'map' %}{%- endcapture -%}
   <script>
     (function () {

@@ -2170,7 +2170,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .pagehero--light .pagehero__title, .pagehero--light .pagehero__desc { margin-inline: auto; }
 .pagehero--light .pagehero__media::after { background: radial-gradient(ellipse at 50% 55%, rgba(245,236,214,.82), rgba(245,236,214,.45) 55%, rgba(245,236,214,.15) 85%); }
 
-/* Diwali hampers page hero: bright festive photo, copy on the left over a soft warm-brown fade (no light wash) */
+/* Festive hampers page hero: bright festive photo, copy on the left over a soft warm-brown fade (no light wash) */
 .pagehero--hampers { padding-top: calc(var(--hdr-h, 8rem) + 1.5rem); }
 .pagehero--hampers .pagehero__media img { opacity: 1; object-position: 50% 50%; }
 .pagehero--hampers .pagehero__media::after { background: linear-gradient(90deg, rgba(40,18,8,.78) 0%, rgba(40,18,8,.5) 36%, rgba(40,18,8,.08) 70%, rgba(40,18,8,0) 100%); }

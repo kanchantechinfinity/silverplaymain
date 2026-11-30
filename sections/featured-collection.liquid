@@ -29,7 +29,7 @@
       {%- assign fc_shown = 0 -%}
       {%- assign fc_limit = section.settings.count | plus: 1 -%}
       {%- for product in in_stock limit: fc_limit -%}
-        {%- comment -%} the Diwali Hamper is sold through its own hamper page, not in this grid {%- endcomment -%}
+        {%- comment -%} the Festive Hamper is sold through its own hamper page, not in this grid {%- endcomment -%}
         {%- if product.handle == 'diwali-hamper' -%}{%- continue -%}{%- endif -%}
         {%- if fc_shown >= section.settings.count -%}{%- break -%}{%- endif -%}
         {%- assign fc_shown = fc_shown | plus: 1 -%}

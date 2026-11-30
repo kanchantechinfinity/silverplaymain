@@ -1,5 +1,5 @@
 {%- comment -%}
-  Diwali hamper page: a grid of every hamper, each opening its own product-style
+  Festive hamper page: a grid of every hamper, each opening its own product-style
   view (?h=N) where the diya / coin / Ganesha options are chosen and the hamper is
   added to the bag as a variant of the hamper product (variant title = hamper name).
 {%- endcomment -%}
@@ -8,7 +8,7 @@
 
 <div data-hb-hero>
 {% render 'page-hero',
-  eyebrow: 'Diwali Hampers',
+  eyebrow: 'Festive Hampers',
   heading: 'Choose your hamper',
   image: section.settings.banner_image,
   description: 'Pick a hamper to see what is inside and choose your diya and coin.',
@@ -59,9 +59,9 @@
     "Shri Samriddhi": [{{ 'hamper-photo-28.jpg' | asset_url | json }}],
     "Dhan Vriddhi": [{{ 'hamper-photo-39.jpg' | asset_url | json }}],
     "Laxmi Kripa Hamper": [{{ 'hamper-photo-23.jpg' | asset_url | json }}],
-    "Raajsi Diwali Hamper": [{{ 'hamper-photo-24.jpg' | asset_url | json }}],
+    "Raajsi Festive Hamper": [{{ 'hamper-photo-24.jpg' | asset_url | json }}],
     "Shubh Samriddhi Hamper": [{{ 'hamper-photo-38.jpg' | asset_url | json }}],
-    "Shree Samriddhi Diwali Hamper": [{{ 'hamper-photo-26.jpg' | asset_url | json }}]
+    "Shree Samriddhi Festive Hamper": [{{ 'hamper-photo-26.jpg' | asset_url | json }}]
   }
 </script>
 {%- comment -%} per-hamper item photo overrides (charan size photos) {%- endcomment -%}
@@ -185,7 +185,7 @@
 (function () {
   var root = document.querySelector('[data-hb-root]');
   if (!root) return;
-  var HAMPERS = [{"box": "Medium Box", "name": "Samriddhi Shree Charan Blessings - I", "content": "Charan Paduka on White Lotus Marble (Small charan - 1.30 × 1.10 inches) + Stone Ganesha", "price": 3100, "opts": ["ganesha"]}, {"box": "Medium Box", "name": "Shubh Shagun", "content": "SS Coin (5g) + Raw stone diya", "price": 3499, "opts": ["diya", "coin5"]}, {"box": "Medium Box", "name": "Samriddhi Shree Charan Blessings - II", "content": "Charan Paduka on White Lotus Marble (Big charan - 1.5 × 1.25 inches) + Stone Ganesha", "price": 3700, "opts": ["ganesha"]}, {"box": "Medium Box", "name": "Dhan Laxmi Shagun - I", "content": "Fish (5g) + Diya", "price": 4100, "opts": ["diya"]}, {"box": "Medium Box", "name": "Dhan Laxmi Shagun - II", "content": "Tortoise (5g) + Diya", "price": 4100, "opts": ["diya"]}, {"box": "Medium Box", "name": "Shri Samriddhi", "content": "SS Coin (5g) + Stone Ganpati", "price": 4100, "opts": ["ganesha", "coin5"]}, {"box": "Medium Box", "name": "Dhan Vriddhi", "content": "SS Coin (5g) + Diya + Laxmi Yantra", "price": 4700, "opts": ["diya", "coin5"]}, {"box": "Premium Hamper League (Large Box)", "name": "Laxmi Kripa Hamper", "content": "SS Coin (10g) + Fish (5g) + Laxmi Yantra", "price": 6999, "opts": ["coin10"]}, {"box": "Premium Hamper League (Large Box)", "name": "Raajsi Diwali Hamper", "content": "SS Coin (10g) + Tortoise (5g) + Laxmi Yantra", "price": 6999, "opts": ["coin10"]}, {"box": "Premium Hamper League (Large Box)", "name": "Shubh Samriddhi Hamper", "content": "SS Coin (10g) + Charan Paduka + Tortoise (5g)", "price": 9999, "opts": ["coin10"]}, {"box": "Premium Hamper League (Large Box)", "name": "Dhan Samriddhi Hamper", "content": "SS Coin (10g) + Fish (5g) + Tortoise (5g) + Laxmi Yantra + Diya", "price": 9999, "opts": ["coin10", "diya"]}, {"box": "Premium Hamper League (Large Box)", "name": "The Royal Shagun Hamper", "content": "Laxmi Charan Paduka + Vishnu Charan Paduka + Fish (5g) + Tortoise (5g) + Diya", "price": 19000, "opts": ["diya"]}, {"box": "Premium Hamper League (Large Box)", "name": "Shree Samriddhi Diwali Hamper", "content": "SS Coin (10g) + Laxmi Charan Paduka + Vishnu Charan Paduka + Fish (10g) + Tortoise (10g) + Diya + Laxmi Yantra (2 wooden boxes)", "price": 24999, "opts": ["coin10", "diya"]}];
+  var HAMPERS = [{"box": "Medium Box", "name": "Samriddhi Shree Charan Blessings - I", "content": "Charan Paduka on White Lotus Marble (Small charan - 1.30 × 1.10 inches) + Stone Ganesha", "price": 3100, "opts": ["ganesha"]}, {"box": "Medium Box", "name": "Shubh Shagun", "content": "SS Coin (5g) + Raw stone diya", "price": 3499, "opts": ["diya", "coin5"]}, {"box": "Medium Box", "name": "Samriddhi Shree Charan Blessings - II", "content": "Charan Paduka on White Lotus Marble (Big charan - 1.5 × 1.25 inches) + Stone Ganesha", "price": 3700, "opts": ["ganesha"]}, {"box": "Medium Box", "name": "Dhan Laxmi Shagun - I", "content": "Fish (5g) + Diya", "price": 4100, "opts": ["diya"]}, {"box": "Medium Box", "name": "Dhan Laxmi Shagun - II", "content": "Tortoise (5g) + Diya", "price": 4100, "opts": ["diya"]}, {"box": "Medium Box", "name": "Shri Samriddhi", "content": "SS Coin (5g) + Stone Ganpati", "price": 4100, "opts": ["ganesha", "coin5"]}, {"box": "Medium Box", "name": "Dhan Vriddhi", "content": "SS Coin (5g) + Diya + Laxmi Yantra", "price": 4700, "opts": ["diya", "coin5"]}, {"box": "Premium Hamper League (Large Box)", "name": "Laxmi Kripa Hamper", "content": "SS Coin (10g) + Fish (5g) + Laxmi Yantra", "price": 6999, "opts": ["coin10"]}, {"box": "Premium Hamper League (Large Box)", "name": "Raajsi Festive Hamper", "content": "SS Coin (10g) + Tortoise (5g) + Laxmi Yantra", "price": 6999, "opts": ["coin10"]}, {"box": "Premium Hamper League (Large Box)", "name": "Shubh Samriddhi Hamper", "content": "SS Coin (10g) + Charan Paduka + Tortoise (5g)", "price": 9999, "opts": ["coin10"]}, {"box": "Premium Hamper League (Large Box)", "name": "Dhan Samriddhi Hamper", "content": "SS Coin (10g) + Fish (5g) + Tortoise (5g) + Laxmi Yantra + Diya", "price": 9999, "opts": ["coin10", "diya"]}, {"box": "Premium Hamper League (Large Box)", "name": "The Royal Shagun Hamper", "content": "Laxmi Charan Paduka + Vishnu Charan Paduka + Fish (5g) + Tortoise (5g) + Diya", "price": 19000, "opts": ["diya"]}, {"box": "Premium Hamper League (Large Box)", "name": "Shree Samriddhi Festive Hamper", "content": "SS Coin (10g) + Laxmi Charan Paduka + Vishnu Charan Paduka + Fish (10g) + Tortoise (10g) + Diya + Laxmi Yantra (2 wooden boxes)", "price": 24999, "opts": ["coin10", "diya"]}];
   var CATS = {"diya": {"label": "Diya", "values": ["Amethyst", "Black Agate", "Clear Quartz", "Green Aventurine", "Lapis Lazuli", "Rose Quartz", "Tiger Eye", "Yellow Honey Calcite"]}, "ganesha": {"label": "Stone Ganesha", "values": ["Amethyst", "Rose Quartz", "Tiger's Eye", "Labradorite"]}, "coin5": {"label": "5 gm Silver Coin", "values": ["Ganesh Ji", "Laxmi Ji", "Laxmi-Ganesha", "Kuber Ji"]}, "coin10": {"label": "10 gm Silver Coin", "values": ["Laxmi Ji", "Laxmi-Ganesha", "Kuber Ji"]}};
   var variants = [], IMGS = {}, OPTIMG = {}, GALLERY = {}, OVERRIDE = {};
   try { OVERRIDE = JSON.parse(document.querySelector('[data-hb-override]').textContent || '{}'); } catch (e) {}
@@ -251,7 +251,7 @@
       c.values.forEach(function (v) { var th = OPTIMG[ok] && OPTIMG[ok][v]; opts += '<label class="hb__opt"><input type="radio" name="' + esc(c.label) + '" value="' + esc(v) + '" data-k="' + ok + '"><span>' + esc(v) + '</span></label>'; });
       opts += '</div></fieldset>';
     });
-    root.innerHTML = '<div class="pdp"><div class="wrap wrap--narrow" style="max-width:1400px"><nav aria-label="Breadcrumb" class="breadcrumb"><a href="' + window.location.pathname + '?t=' + boxIndex(h.box) + '" data-hb-back>Diwali Hampers</a><span>/</span><span style="color:rgba(36,26,16,.75)">' + esc(h.name) + '</span></nav><div class="pdp__grid"><div class="pdp__media"><div class="hb__hero">' + (src ? '<img data-hb-main src="' + esc(src) + '" alt="' + esc(h.name) + '">' : '') + '</div>' + thumbs + '</div><div><form data-hb-form><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="buybox__chip">' + esc(h.box) + '</span></div><h1 class="buybox__title">' + esc(h.name) + '</h1><p class="buybox__price"><span>' + money(h.price) + '</span><small class="hb__taxnote">Inclusive of all taxes</small></p>' + ((variantFor(h) && variantFor(h).sku) ? '<p class="buybox__sku">SKU: ' + esc(variantFor(h).sku) + '</p>' : '') + '<h4 class="hb__h4">What\u2019s inside</h4><div class="hb__items">' + inside + '</div>' + opts + '<p class="hb__msg" data-hb-msg role="status"></p><div class="buybox__actions"><button type="submit" class="btn btn--ink btn--lg" data-hb-buy>' + (variants.length ? 'Buy now' : 'Enquire') + '</button><button type="submit" class="btn btn--outline-gold btn--lg" data-hb-add>' + (variants.length ? 'Add to cart' : 'Enquire about this hamper') + '</button></div><div class="buybox__trust"><div><span>&#10003;</span><span>BIS Certified</span></div><div><span>&#10022;</span><span>925 Sterling Silver</span></div><div><span>&#9825;</span><span>Skin-Friendly</span></div></div></form></div></div></div></div>';
+    root.innerHTML = '<div class="pdp"><div class="wrap wrap--narrow" style="max-width:1400px"><nav aria-label="Breadcrumb" class="breadcrumb"><a href="' + window.location.pathname + '?t=' + boxIndex(h.box) + '" data-hb-back>Festive Hampers</a><span>/</span><span style="color:rgba(36,26,16,.75)">' + esc(h.name) + '</span></nav><div class="pdp__grid"><div class="pdp__media"><div class="hb__hero">' + (src ? '<img data-hb-main src="' + esc(src) + '" alt="' + esc(h.name) + '">' : '') + '</div>' + thumbs + '</div><div><form data-hb-form><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="buybox__chip">' + esc(h.box) + '</span></div><h1 class="buybox__title">' + esc(h.name) + '</h1><p class="buybox__price"><span>' + money(h.price) + '</span><small class="hb__taxnote">Inclusive of all taxes</small></p>' + ((variantFor(h) && variantFor(h).sku) ? '<p class="buybox__sku">SKU: ' + esc(variantFor(h).sku) + '</p>' : '') + '<h4 class="hb__h4">What\u2019s inside</h4><div class="hb__items">' + inside + '</div>' + opts + '<p class="hb__msg" data-hb-msg role="status"></p><div class="buybox__actions"><button type="submit" class="btn btn--ink btn--lg" data-hb-buy>' + (variants.length ? 'Buy now' : 'Enquire') + '</button><button type="submit" class="btn btn--outline-gold btn--lg" data-hb-add>' + (variants.length ? 'Add to cart' : 'Enquire about this hamper') + '</button></div><div class="buybox__trust"><div><span>&#10003;</span><span>BIS Certified</span></div><div><span>&#10022;</span><span>925 Sterling Silver</span></div><div><span>&#9825;</span><span>Skin-Friendly</span></div></div></form></div></div></div></div>';
     var form = root.querySelector('[data-hb-form]'), msg = root.querySelector('[data-hb-msg]'), btn = form.querySelector('[data-hb-add]'), buyBtn = form.querySelector('[data-hb-buy]'), goCheckout = false;
     [btn, buyBtn].forEach(function (b) { if (b) b.addEventListener('click', function () { goCheckout = (b === buyBtn); }); });
     root.querySelectorAll('[data-hb-thumb]').forEach(function (b) { b.addEventListener('click', function () { var m = root.querySelector('[data-hb-main]'); if (m) m.src = b.getAttribute('data-hb-thumb'); root.querySelectorAll('.hb__thumb').forEach(function (x) { x.classList.toggle('is-on', x === b); }); }); });
@@ -310,7 +310,7 @@
 
 {% schema %}
 {
-  "name": "Diwali hampers",
+  "name": "Festive hampers",
   "tag": "section",
   "settings": [
     { "type": "product", "id": "hamper_product", "label": "Hamper product",
@@ -326,6 +326,6 @@
     { "type": "image_picker", "id": "img_laxmi_paduka", "label": "Laxmi Charan Paduka" },
     { "type": "image_picker", "id": "img_vishnu_paduka", "label": "Vishnu Charan Paduka" }
   ],
-  "presets": [{ "name": "Diwali hampers" }]
+  "presets": [{ "name": "Festive hampers" }]
 }
 {% endschema %}
