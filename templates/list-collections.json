@@ -1,4 +1,13 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "sections": { "main": { "type": "main-list-collections", "settings": { "list": ["99-9-coin-shagun", "mangalsutra-collection", "pendants", "earrings", "best-seller", "under-rs-5000", "designer-statement-earrings", "drop-and-dangle-earings", "huggies-and-hoop", "studs", "minimalistic-and-delicate", "meenakari", "mens-collection"], "eyebrow": "Browse", "heading": "All Collections", "banner_image": "", "description": "From everyday earrings to spiritual Kavach pendants — every Silver Play edit in one place." } } },
+  "sections": { "main": { "type": "main-list-collections", "settings": { "list": ["99-9-coin-shagun", "mangalsutra-collection", "pendants", "necklace", "earrings", "best-seller", "under-rs-5000", "designer-statement-earrings", "drop-and-dangle-earings", "huggies-and-hoop", "studs", "minimalistic-and-delicate", "meenakari", "mens-collection"], "eyebrow": "Browse", "heading": "All Collections", "banner_image": "", "description": "From everyday earrings to spiritual Kavach pendants — every Silver Play edit in one place." } } },
   "order": ["main"]
 }
