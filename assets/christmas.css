@@ -12,8 +12,6 @@
   --xm-gold: #e6c477;
 }
 
-/* Diwali-only hamper button does not belong in a Christmas theme */
-.hamper-cta { display: none !important; }
 
 /* --- Top marquee: festive ribbon, greeting + snowflake separators ------ */
 .assurance {
