@@ -1423,9 +1423,9 @@ input, textarea, select { font: inherit; color: inherit; }
 /* capped + scrollable so a product with many thumbnails doesn't grow the
    column past the main image's own height */
 @media (min-width: 640px) { .gallery__thumbs { width: 5rem; flex-direction: column; overflow-x: visible; overflow-y: auto; max-height: 34rem; } }
-.gallery__thumb { position: relative; height: 4rem; width: 4rem; flex: none; overflow: hidden; border-radius: var(--radius-sm); box-shadow: 0 0 0 2px transparent; transition: box-shadow .3s; }
+.gallery__thumb { position: relative; height: 4rem; width: 4rem; flex: none; overflow: hidden; box-sizing: border-box; border-radius: var(--radius-sm); border: 2px solid rgba(138,106,46,.4); transition: border-color .3s; }
 @media (min-width: 640px) { .gallery__thumb { height: 5rem; width: 5rem; } }
-.gallery__thumb.is-active { box-shadow: 0 0 0 2px var(--sp-gold-deep); }
+.gallery__thumb.is-active { border-color: var(--sp-gold-deep); }
 .gallery__thumb img { height: 100%; width: 100%; object-fit: cover; }
 .gallery__3d {
   position: absolute; bottom: 1rem; right: 1rem; z-index: 10; display: flex; align-items: center; gap: .5rem;
