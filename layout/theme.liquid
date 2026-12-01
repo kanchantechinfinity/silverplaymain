@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#241a10">
   {%- include 'seo-overrides' -%}
-  <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  <title>{{ page_title }}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if product.template_suffix == 'free-gift' or product.tags contains 'gift-only' %}<meta name="robots" content="noindex, nofollow">{% endif %}
