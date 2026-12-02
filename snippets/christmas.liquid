@@ -60,7 +60,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var box = document.querySelector('[data-xm-snow]');
   if (!box) return;
-  var n = window.innerWidth < 768 ? 16 : 90;
+  var n = window.innerWidth < 768 ? 0 : 22;
   var frag = document.createDocumentFragment();
   for (var i = 0; i < n; i++) {
     var f = document.createElement('i');
