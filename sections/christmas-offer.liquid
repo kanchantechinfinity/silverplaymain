@@ -40,7 +40,7 @@
 .xo-trio__name { display: block; margin-top: .6rem; font-size: .88rem; line-height: 1.3; text-align: center; }
 .xo-trio__price { display: block; text-align: center; font-size: .8rem; color: #e6c477; }
 @media (max-width: 899px) {
-  .xo-hero { padding: 13.5rem 0 3rem; background: linear-gradient(180deg, rgba(10,32,22,.94) 0%, rgba(14,44,31,.86) 100%), url({{ 'xm-offer-photo.jpg' | asset_url }}) center / cover no-repeat, #0f2c1f; }
+  .xo-hero { padding: 13.5rem 0 3rem; background: linear-gradient(180deg, rgba(10,32,22,.94) 0%, rgba(14,44,31,.86) 100%), #0f2c1f; }
   .xo-hero__grid { grid-template-columns: 1fr; gap: 2rem; }
   .xo-hero__text { text-align: center; }
   .xo-cd__cells, .xo-hero__actions { justify-content: center; }
@@ -86,7 +86,7 @@
     <div class="xo-trio" data-reveal data-delay="0.15">
       {%- for product in neck.products limit: 3 -%}
         <a class="xo-trio__item" href="{{ product.url }}">
-          <span class="xo-trio__img"><img src="{{ product.featured_media | image_url: width: 500, height: 667, crop: 'center' }}" alt="{{ product.title | escape }}" width="500" height="667" loading="eager"></span>
+          <span class="xo-trio__img"><img src="{{ product.featured_media | image_url: width: 360, height: 482, crop: 'center' }}" alt="{{ product.title | escape }}" width="360" height="482" loading="eager" decoding="async"></span>
           <span class="xo-trio__name">{{ product.title | truncate: 34 }}</span>
           <span class="xo-trio__price">{{ product.price | money }}</span>
         </a>
@@ -105,8 +105,8 @@
       <span class="xo-badge">10% off, applied at checkout</span>
     </div>
     <div class="grid-products grid-products--3 mt-8">
-      {%- for product in neck.products limit: 24 -%}
-        {% render 'product-card', product: product %}
+      {%- for product in neck.products limit: 12 -%}
+        {% render 'product-card', product: product, sizes: '(max-width: 640px) 50vw, 33vw' %}
       {%- endfor -%}
     </div>
     <div class="text-center mt-8"><a href="{{ neck.url }}" class="btn btn--ink">View all necklaces <span class="btn__arrow">&rarr;</span></a></div>
@@ -124,7 +124,7 @@
     </div>
     <div class="grid-products grid-products--3 mt-8">
       {%- for product in earr.products limit: section.settings.earring_count -%}
-        {% render 'product-card', product: product %}
+        {% render 'product-card', product: product, sizes: '(max-width: 640px) 50vw, 33vw' %}
       {%- endfor -%}
     </div>
     <div class="text-center mt-8"><a href="{{ earr.url }}" class="btn btn--ink">View all earrings <span class="btn__arrow">&rarr;</span></a></div>
@@ -161,7 +161,7 @@
     { "type": "text", "id": "note", "label": "Note", "default": "No code needed. The discount is applied automatically at checkout." },
     { "type": "text", "id": "collection_a", "label": "First collection handle", "default": "necklace" },
     { "type": "text", "id": "collection_b", "label": "Second collection handle", "default": "earrings" },
-    { "type": "range", "id": "earring_count", "min": 6, "max": 24, "step": 3, "label": "Earrings to show", "default": 12 }
+    { "type": "range", "id": "earring_count", "min": 6, "max": 24, "step": 3, "label": "Earrings to show", "default": 9 }
   ],
   "presets": [{ "name": "Christmas offer" }]
 }
