@@ -898,6 +898,7 @@ input, textarea, select { font: inherit; color: inherit; }
    "which one's active" product carousel). */
 .deck--journal .deck__card { opacity: 1; transform: scale(1); transition: transform .35s var(--ease-silk), box-shadow .35s; }
 /* Journal cards: 16:9 landscape rectangles */
+.deck--journal .deck__label { display: none; }
 .deck--journal .deck__card { width: clamp(300px, 36vw, 560px); height: auto; aspect-ratio: 16 / 9; }
 /* The story link covers the whole card so a click opens the post. It stays
    invisible: font-size 0 hides its text (it was showing across the card top). */
