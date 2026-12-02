@@ -4,6 +4,8 @@
   uploaded video (native picker) or a pasted URL, then falls back to its
   own bundled asset, so the section works out of the box.
 {%- endcomment -%}
+{%- comment -%} Not shown on single product pages (still used on the home page). {%- endcomment -%}
+{%- if template.name != 'product' -%}
 <section class="heritage-sec sec on-dark" style="background: var(--sp-ink)">
   {% render 'heritage-bg',
     image: section.settings.bg_image,
@@ -42,6 +44,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
