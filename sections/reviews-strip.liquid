@@ -10,11 +10,17 @@
     {%- if section.settings.heading != blank -%}<h2 class="h-sec mt-4" data-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
   </div>
   <div class="wrap mt-8" data-reviews-strip-body>
-    {%- for block in section.blocks -%}
-      {%- if block.type == '@app' -%}
-        <div {{ block.shopify_attributes }}>{% render block %}</div>
-      {%- endif -%}
-    {%- endfor -%}
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Default Judge.me widgets: store-wide rating and the reviews carousel. Empty until reviews exist. {%- endcomment -%}
+      <div class="jdgm-widget jdgm-all-reviews-rating" style="margin-bottom:1.5rem"></div>
+      <div class="jdgm-widget jdgm-carousel-wrapper"></div>
+    {%- endif -%}
   </div>
 </section>
 <script>
