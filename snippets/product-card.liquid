@@ -24,8 +24,6 @@
     assign on_sale = false
     assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
   endif
-  assign rating_value = product.metafields.reviews.rating.value.rating | default: 0
-  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
   assign chip = product.metafields.custom.chip.value | default: product.type
 -%}
 {%- capture body_html -%}
@@ -34,13 +32,6 @@
     <p class="card__price">
       <span>{{ product.price | money }}</span>
       {%- if on_sale -%}<span class="card__was">{{ product.compare_at_price | money }}</span>{%- endif -%}
-      {%- if settings.card_show_rating and rating_value > 0 -%}
-        <span class="card__dot" aria-hidden="true"></span>
-        <span style="display:flex;align-items:center;gap:.25rem">
-          {% render 'stars', rating: rating_value, size: 9 %}
-          <span style="font-family:var(--font-body);font-size:.62rem;font-weight:400;color:var(--sp-gold-deep)">({{ rating_count }})</span>
-        </span>
-      {%- endif -%}
     </p>
     <div class="jdgm-widget jdgm-preview-badge card__jm" data-id="{{ product.id }}"></div>
     <span class="card__buy{% unless product.available %} card__buy--soldout{% endunless %}">

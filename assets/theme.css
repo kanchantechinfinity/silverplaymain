@@ -2309,3 +2309,18 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 }
 .jdgm-write-review-modal__btn--repeat-not-now { border: 1px solid rgba(138,106,46,.5) !important; border-radius: 999px !important; padding: .95em 2.4em; }
 .jdgm-write-review-modal__close-btn { color: var(--sp-ink) !important; }
+
+/* Judge.me: catch-all so no teal is left in the review list, and keep button labels on one line */
+#judgeme_product_reviews [class*="star"], #judgeme_product_reviews [class*="star"] svg,
+#judgeme_product_reviews [class*="star"] path { color: var(--sp-gold-mid) !important; fill: var(--sp-gold-mid) !important; }
+#judgeme_product_reviews [class*="histogram"] [class*="bar"] > *, #judgeme_product_reviews [class*="histogram__bar-content"] { background: var(--sp-gold-mid) !important; }
+#judgeme_product_reviews [class*="verified"], #judgeme_product_reviews [class*="badge"] { color: var(--sp-gold-deep) !important; }
+#judgeme_product_reviews [class*="avatar"], #judgeme_product_reviews [class*="initial"] { background: rgba(201,163,92,.2) !important; color: var(--sp-ink) !important; }
+#judgeme_product_reviews a, #judgeme_product_reviews [class*="link"] { color: var(--sp-gold-deep) !important; }
+#judgeme_product_reviews .jm-button { white-space: nowrap; flex: none; }
+#judgeme_product_reviews .jm-button svg { fill: currentColor !important; color: currentColor !important; }
+#judgeme_product_reviews .jm-button--secondary, #judgeme_product_reviews .jm-icon-button, #judgeme_product_reviews button[class*="filter"], #judgeme_product_reviews button[class*="sort"] {
+  background: transparent !important; color: var(--sp-ink) !important; border: 1px solid rgba(138,106,46,.5) !important; border-radius: 999px !important;
+}
+.jdgm-preview-badge .jdgm-star, .jdgm-prev-badge__stars .jdgm-star { color: var(--sp-gold-mid) !important; }
+.jdgm-prev-badge__text { color: var(--sp-ink) !important; font-family: var(--font-body); }

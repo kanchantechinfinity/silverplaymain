@@ -5,8 +5,6 @@
 {% layout none %}
 {%- liquid
   assign v = product.selected_or_first_available_variant
-  assign rating = product.metafields.reviews.rating.value.rating | default: 0
-  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
   assign on_sale = false
   if v.compare_at_price > v.price
     assign on_sale = false
@@ -25,12 +23,7 @@
   </div>
   <div class="modal__body">
     <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;line-height:1.35;padding-right:2.5rem;color:var(--sp-ink-3)">{{ product.title }}</h3>
-    {%- if rating > 0 -%}
-      <div class="mt-2" style="display:flex;align-items:center;gap:.375rem">
-        {% render 'stars', rating: rating %}
-        <span style="font-family:var(--font-body);font-size:.78rem;color:var(--sp-gold-deep)">({{ rating_count }})</span>
-      </div>
-    {%- endif -%}
+    <div class="jdgm-widget jdgm-preview-badge mt-2" data-id="{{ product.id }}"></div>
     <p class="mt-4" style="display:flex;align-items:baseline;gap:.75rem;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--sp-ink-3)">
       {{ v.price | money }}
       {%- if on_sale -%}<span style="font-size:1rem;font-weight:400;color:var(--sp-gold-deep);text-decoration:line-through">{{ v.compare_at_price | money }}</span>{%- endif -%}

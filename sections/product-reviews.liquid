@@ -1,57 +1,9 @@
 {%- comment -%}
-  Ratings summary. Reads the standard reviews.rating / reviews.rating_count
-  metafields any Shopify review app writes; the per-star breakdown comes from
-  custom.rating_breakdown (list.number, 5 down to 1) when an app supplies one.
-  With no review data at all only the honest empty state renders.
+  Ratings and reviews. Everything shown here comes from the Judge.me widget
+  (rating summary, photo reviews, review form, empty state).
 {%- endcomment -%}
-{%- liquid
-  assign rating = product.metafields.reviews.rating.value.rating | default: 0
-  assign count = product.metafields.reviews.rating_count.value | default: 0
-  assign breakdown = product.metafields.custom.rating_breakdown.value
--%}
 <section id="reviews" style="scroll-margin-top:7rem;border-top:1px solid var(--sp-line);background:var(--sp-bone);padding-block:5rem">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>Ratings &amp; Reviews</p>
-
-    {%- if rating > 0 -%}
-      <div class="reviews__grid">
-        <div class="reviews__avg">
-          <p>{{ rating }}</p>
-          {% render 'stars', rating: rating, size: 16 %}
-          <p class="lede mt-2" style="font-size:.85rem">Based on {{ count }} ratings</p>
-        </div>
-
-        {%- if breakdown != blank -%}
-          <div class="reviews__bars">
-            {%- for c in breakdown -%}
-              {%- liquid
-                assign stars = 5 | minus: forloop.index0
-                assign pct = 0
-                if count > 0
-                  assign pct = c | times: 100.0 | divided_by: count | round
-                endif
-              -%}
-              <div class="reviews__bar">
-                <span>{{ stars }}</span>
-                <span class="reviews__track"><span class="reviews__fill" style="width: {{ pct }}%"></span></span>
-                <span class="reviews__pct">{{ pct }}%</span>
-              </div>
-            {%- endfor -%}
-          </div>
-        {%- else -%}
-          <div></div>
-        {%- endif -%}
-
-        {%- if product.media[1] -%}
-          <div class="gilt" style="width:220px;margin-inline:auto">
-            <div class="gilt__inner" style="aspect-ratio:4/3;background:var(--sp-bone-2)">
-              <img src="{{ product.media[1].preview_image | image_url: width: 520 }}" alt="" loading="lazy" decoding="async" width="520" height="390" style="height:100%;width:100%;object-fit:cover">
-            </div>
-          </div>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
-
     {%- comment -%} Judge.me: written reviews, photo reviews, review form and its own empty state. {%- endcomment -%}
     <div class="mt-8">
 <!-- Start of Judge.me code -->{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}<!-- End of Judge.me code -->
