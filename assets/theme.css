@@ -897,10 +897,15 @@ input, textarea, select { font: inherit; color: inherit; }
    overlay here, since these are article photos rather than a
    "which one's active" product carousel). */
 .deck--journal .deck__card { opacity: 1; transform: scale(1); transition: transform .35s var(--ease-silk), box-shadow .35s; }
-/* Journal cards: blog images come in mixed shapes (16:9, 3:2, square, portrait),
-   so show each one whole (contain) on the dark card instead of cropping it */
-.deck--journal .deck__card { width: clamp(300px, 34vw, 520px); height: auto; aspect-ratio: 4 / 3; background: var(--sp-ink); }
-.deck--journal .deck__card img { object-fit: contain; }
+/* Journal cards: uniform 4:3. Each blog image is shown whole (contain); the
+   space around it is filled with a blurred copy of the same image, so there
+   is no crop and no dark bars even though the images come in mixed shapes. */
+.deck--journal .deck__card { width: clamp(280px, 30vw, 440px); height: auto; aspect-ratio: 4 / 3; }
+.deck--journal .deck__card::before { content: ""; position: absolute; inset: -14px; background: var(--jbg, none) center / cover; filter: blur(16px) saturate(1.15); }
+.deck--journal .deck__card > img { object-fit: contain; }
+/* The story link was visually hidden, so the cards could not be clicked.
+   Stretch it over the whole card (still invisible) so a click opens the post. */
+.deck--journal .deck__card > a.visually-hidden { inset: 0; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; z-index: 3; cursor: pointer; }
 .deck--journal .deck__card:not(.is-active):hover,
 .deck--journal .deck__card:not(.is-active):focus-visible { opacity: 1; }
 .deck--journal .deck__card:hover,

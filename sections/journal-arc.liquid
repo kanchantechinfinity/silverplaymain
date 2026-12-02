@@ -43,7 +43,7 @@
           {%- assign slot = 0 -%}
           {%- if blog != blank and blog.articles.size > 0 -%}
             {%- if featured != blank -%}
-              <div class="deck__card{% if rep == 2 and slot == 0 %} is-active{% endif %}" data-deck-card{% if is_buffer %} aria-hidden="true"{% endif %}>
+              <div class="deck__card{% if rep == 2 and slot == 0 %} is-active{% endif %}" data-deck-card{% if is_buffer %} aria-hidden="true"{% endif %}{% if featured.image %} style="--jbg:url('{{ featured.image | image_url: width: 300 }}')"{% endif %}>
                 {%- if featured.image -%}
                   <img src="{{ featured.image | image_url: width: 900 }}" alt="{{ featured.title | escape }}" loading="{% if rep == 2 %}eager{% else %}lazy{% endif %}" decoding="async" width="900" height="1100">
                 {%- else -%}
@@ -60,7 +60,7 @@
             {%- for post in blog.articles -%}
               {%- if shown >= real_count -%}{%- break -%}{%- endif -%}
               {%- if featured != blank and post.id == featured.id -%}{%- continue -%}{%- endif -%}
-              <div class="deck__card{% if rep == 2 and slot == 0 %} is-active{% endif %}" data-deck-card{% if is_buffer %} aria-hidden="true"{% endif %}>
+              <div class="deck__card{% if rep == 2 and slot == 0 %} is-active{% endif %}" data-deck-card{% if is_buffer %} aria-hidden="true"{% endif %}{% if post.image %} style="--jbg:url('{{ post.image | image_url: width: 300 }}')"{% endif %}>
                 {%- if post.image -%}
                   <img src="{{ post.image | image_url: width: 900 }}" alt="{{ post.title | escape }}" loading="{% if rep == 2 and slot <= 1 %}eager{% else %}lazy{% endif %}" decoding="async" width="900" height="1100">
                 {%- else -%}
