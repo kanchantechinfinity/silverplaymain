@@ -64,6 +64,18 @@
   </div>
 </section>
 
+<script>
+  /* Judge.me star badge under the product title (skipped if the title block already has it). */
+  (function () {
+    var t = document.querySelector('.buybox__title');
+    if (!t || document.querySelector('.buybox__jm')) return;
+    var d = document.createElement('div');
+    d.className = 'jdgm-widget jdgm-preview-badge buybox__jm';
+    d.setAttribute('data-id', '{{ product.id }}');
+    t.insertAdjacentElement('afterend', d);
+  })();
+</script>
+
 {% schema %}
 {
   "name": "Ratings summary",
