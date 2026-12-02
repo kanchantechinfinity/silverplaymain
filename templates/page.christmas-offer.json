@@ -1,9 +1,0 @@
-{
-  "sections": {
-    "offer": {
-      "type": "christmas-offer",
-      "settings": {}
-    }
-  },
-  "order": ["offer"]
-}
