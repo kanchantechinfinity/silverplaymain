@@ -39,7 +39,7 @@
             <div class="deck__card{% if rep == 2 and forloop.first %} is-active{% endif %}" data-deck-card{% if is_buffer %} aria-hidden="true"{% endif %}>
               {%- if product.featured_media -%}
                 <img src="{{ product.featured_media | image_url: width: 900 }}"
-                     alt="{{ product.title | escape }}" loading="{% if rep == 2 and forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
+                     alt="{{ product.title | escape }}" loading="lazy"
                      width="900" height="1100">
               {%- endif -%}
               <span class="deck__wash" aria-hidden="true"></span>

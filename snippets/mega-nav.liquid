@@ -120,7 +120,7 @@
         <img src="{{ section.settings.promo_poster | image_url: width: 600 }}" alt="" loading="lazy" decoding="async" width="600" height="800">
       {%- else -%}
         {%- comment -%} Bundled brand footage — the real promo panel video from the live site, until a merchant sets their own Shopify-hosted video above. {%- endcomment -%}
-        <video autoplay muted loop playsinline preload="none"
+        <video muted loop playsinline preload="none" data-mega-video
                poster="{{ 'meganav-promo-poster.jpg' | asset_url }}"
                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <source src="{{ 'meganav-promo.mp4' | asset_url }}" type="video/mp4">

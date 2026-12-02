@@ -27,7 +27,7 @@
             {%- if block.settings.asset_desktop != blank -%}
             <picture>
               <source media="(max-width: 767px)" srcset="{{ block.settings.asset_mobile | default: block.settings.asset_desktop | asset_url }}">
-              <img class="cinehero__video" src="{{ block.settings.asset_desktop | asset_url }}" alt="{{ block.settings.alt | escape }}" width="1600" height="900" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+              <img class="cinehero__video" src="{{ block.settings.asset_desktop | asset_url }}" alt="{{ block.settings.alt | escape }}" width="1600" height="900" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %}>
             </picture>
             {%- else -%}
             <picture>
@@ -42,7 +42,7 @@
                              {{ s_d | default: s_m | image_url: width: 1800 }} 1800w,
                              {{ s_d | default: s_m | image_url: width: 2400 }} 2400w"
                      sizes="100vw" alt="{{ block.settings.heading | escape }}"
-                     width="2400" height="1350" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     width="2400" height="1350" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %}
                      {%- if block.settings.image_position != blank %} style="object-position: {{ block.settings.image_position }}"{% endif %}>
               {%- else -%}
                 <img class="cinehero__video" src="{{ 'archive-balcony.jpg' | asset_url }}" alt="" width="1600" height="1000" loading="lazy">

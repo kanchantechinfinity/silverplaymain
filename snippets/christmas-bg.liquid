@@ -3,6 +3,9 @@
   Pexels images, stored as theme assets. A veil sits over each so text stays
   readable. Rendered in <head> from layout/theme.liquid.
 {%- endcomment -%}
+{%- comment -%} Preload the Christmas hero banner (it is the page's largest element). Remove with the Christmas hero slide. {%- endcomment -%}
+<link rel="preload" as="image" href="{{ 'xm-banner-mobile.jpg' | asset_url }}" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ 'xm-banner-desktop.jpg' | asset_url }}" media="(min-width: 768px)" fetchpriority="high">
 <style>
 .template-index [id$="__fresh_edit"] > .heritage-sec::after,
 .template-index [id$="__instagram"] > .heritage-sec::after,
@@ -23,9 +26,9 @@
   background-image: linear-gradient(90deg, rgba(36,26,16,.66) 0%, rgba(36,26,16,.88) 24%, rgba(36,26,16,.88) 76%, rgba(36,26,16,.66) 100%), url({{ 'xm-snowman-trio.jpg' | asset_url }});
 }
 @media (max-width: 767px) {
-  .template-index [id$="__fresh_edit"] > .heritage-sec::after { background-image: linear-gradient(rgba(219,197,150,.88), rgba(219,197,150,.88)), url({{ 'xm-snowman-pine.jpg' | asset_url }}); }
-  .template-index [id$="__instagram"] > .heritage-sec::after { background-image: linear-gradient(rgba(232,216,179,.88), rgba(232,216,179,.88)), url({{ 'xm-snowman-trio.jpg' | asset_url }}); }
-  .template-index [id$="__shop_by_occasion"] > .heritage-sec::after { background-image: linear-gradient(rgba(36,26,16,.86), rgba(36,26,16,.86)), url({{ 'xm-snowman-pine.jpg' | asset_url }}); }
-  .template-index [id$="__celeb_love"] > .heritage-sec::after { background-image: linear-gradient(rgba(36,26,16,.88), rgba(36,26,16,.88)), url({{ 'xm-snowman-trio.jpg' | asset_url }}); }
+  .template-index [id$="__fresh_edit"] > .heritage-sec::after { background-image: linear-gradient(rgba(219,197,150,.88), rgba(219,197,150,.88)); }
+  .template-index [id$="__instagram"] > .heritage-sec::after { background-image: linear-gradient(rgba(232,216,179,.88), rgba(232,216,179,.88)); }
+  .template-index [id$="__shop_by_occasion"] > .heritage-sec::after { background-image: linear-gradient(rgba(36,26,16,.86), rgba(36,26,16,.86)); }
+  .template-index [id$="__celeb_love"] > .heritage-sec::after { background-image: linear-gradient(rgba(36,26,16,.88), rgba(36,26,16,.88)); }
 }
 </style>

@@ -85,7 +85,7 @@
   will-change: transform;
 }
 @keyframes xm-fall { from { transform: translate3d(0, -4vh, 0); } to { transform: translate3d(0, 108vh, 0); } }
-@keyframes xm-sway { from { margin-left: -14px; } to { margin-left: 14px; } }
+@keyframes xm-sway { from { translate: -14px 0; } to { translate: 14px 0; } }
 @media (prefers-reduced-motion: reduce) {
   .xm-snow { display: none; }
 }
@@ -107,4 +107,9 @@
 @media (max-width: 767px) {
   .template-index .shopify-section:has(> section:not(.deck):not(.psearch))::before { height: 36px; background-size: 168px 35px; }
   .template-index .shopify-section:has(> section:not(.deck):not(.psearch))::after { background-size: 84px 62px, 84px 62px; }
+}
+
+/* Mobile: cheaper snow (no blur filters / big shadows) so scrolling stays smooth */
+@media (max-width: 767px) {
+  .xm-snow i, .xm-snow i.xm-far, .xm-snow i.xm-near { filter: none !important; box-shadow: 0 0 3px rgba(255,255,255,.9) !important; }
 }
