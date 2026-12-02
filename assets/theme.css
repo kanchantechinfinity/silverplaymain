@@ -2338,3 +2338,14 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 #judgeme_product_reviews button[class*="filter"]:not([class*="action-buttons"]):hover,
 #judgeme_product_reviews button[class*="sort"]:not([class*="action-buttons"]):hover { background: rgba(201,163,92,.18) !important; border-color: var(--sp-gold-deep) !important; }
 #judgeme_product_reviews .jm-review-widget-minimal-header__button-and-filters button:not([class*="action-buttons"]) svg { width: 1.1rem; height: 1.1rem; }
+/* Judge.me sort control is a <select>, so it needs its own rule to match the filter button */
+#judgeme_product_reviews .jm-sort-filter__select {
+  width: 2.75rem !important; height: 2.75rem !important; min-width: 0 !important; border-radius: 999px !important;
+  border: 1px solid rgba(138,106,46,.55) !important; background-color: transparent !important;
+  color: transparent !important; font-size: 0 !important; text-indent: -9999px; /* hide the selected-option text, the icon shows instead */
+  box-shadow: none !important; cursor: pointer;
+}
+#judgeme_product_reviews .jm-sort-filter__select option { color: var(--sp-ink); font-size: 1rem; text-indent: 0; }
+#judgeme_product_reviews .jm-sort-filter, #judgeme_product_reviews .jm-sort-filter--compact {
+  border-radius: 999px !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
