@@ -138,9 +138,43 @@
           "delay": 3,
           "frequency": "day"
         }
+      },
+      "popular-searches": {
+        "type": "popular-searches",
+        "settings": {
+          "heading": "Popular Searches",
+          "g1_title": "Shop Silver Jewellery",
+          "g1_links": "925 Sterling Silver Jewellery | sterling-silver\nSilver Jewellery for Women | women-collection\nSilver Jewellery for Men | mens-collection\nNew Arrivals | new-arrivals\nBest Sellers | best-seller\nSilver Jewellery Under 5000 | under-rs-5000",
+          "g2_title": "Silver Earrings",
+          "g2_links": "Silver Earrings for Women | earrings\nSilver Jhumka Earrings | jhumka-earrings\nSilver Bali Earrings | bali-collection\nGemstone Earrings | semi-precious-gemstone-earings",
+          "g3_title": "Silver Pendants",
+          "g3_links": "Silver Pendants | pendants\nPendants for Wealth & Prosperity | lakshmi-ratna-wealth-prosperity-abundance\nPendants for Protection | shakti-kavach-protection-strength-grounding\nPendants for Calm & Balance | mann-shanti-calm-clarity-spiritual-balance\nPendants for New Beginnings | nayi-shuruaat-new-beginnings-transformation\nPendants for Love & Healing | gulabi-noor-love-softness-healing\nPendants for Willpower | sankalp-shakti-willpower-determination\nSankat Mochan Pendants | sankat-mochan-ratna-protection-problem-solving\nKavach Pendants | kavach\nRare Gemstone Pendants | the-rare-ratna-edit-collector-stones",
+          "g4_title": "Shop by Gemstone",
+          "g4_links": "Rose Quartz Jewellery | rose-quartz\nTiger Eye Jewellery | tiger-eye\nDragon Blood Jewellery | dragon-blood\nBlue Opal Jewellery | blue-opal\nOcean Jasper Jewellery | ocean-jasper\nBlack Banded Agate Jewellery | black-banded-agate",
+          "g5_title": "Shop by Occasion & Style",
+          "g5_links": "Everyday Silver Jewellery | everyday-elegance\nOffice Wear Jewellery | office-muse\nParty Wear Jewellery | party-wear\nFestive & Wedding Jewellery | festive-wedding-collection\nNavratri Jewellery | navratri-collection\nGen-Z Everyday Silver | gen-z-edit-everyday-silver\nQuiet Luxury | quiet-luxury\nSpotlight Glam | spotlight-glam\nMoonlight Sparkle | moonlit-sparkle",
+          "g6_title": "Signature Collections",
+          "g6_links": "Bali Hoop Earrings | huggies-and-hoop\nTops Stud Earrings | studs\nBoonde Drop Earrings | drop-and-dangle-earings\nSadgi Minimalist Earrings | minimalistic-and-delicate\nShaan Designer Statement Earrings | designer-statement-earrings\nMeenakari Earrings | meenakari",
+          "g7_title": "Silver Gifts",
+          "g7_links": "Silver Gifts for Her | gift-for-her\nSilver Rakhi | rakhi\nSilver Gifts for Girls | gen-z\nKarwa Chauth Moon Earrings | chandini\nDiwali & Dhanteras Silver Coins | 99-9-coin-shagun"
+        }
       }
     },
-    "content_for_index": []
+    "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "13047258039897440615": {
+        "type": "shopify://apps/judge-me-reviews/blocks/cart_drawer_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {
+          "widget_type": "review-widget"
+        }
+      }
+    }
   },
   "presets": {
     "Default": {
