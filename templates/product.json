@@ -88,5 +88,5 @@
       "settings": { "eyebrow": "Good To Know", "heading": "Frequently Asked" }
     }
   },
-  "order": ["main", "box_contents", "paired", "reviews", "celeb_love", "related", "recent", "faq"]
+  "order": ["main", "box_contents", "paired", "reviews", "related", "recent", "faq"]
 }
