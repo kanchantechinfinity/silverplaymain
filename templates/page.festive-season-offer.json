@@ -9,65 +9,12 @@
  */
 {
   "sections": {
-    "campaign": {
-      "type": "campaign-offer",
-      "settings": {
-        "extra_collection": "diwali-product",
-        "extra_heading": "Diwali offer",
-        "extra_limit": 8
-      }
-    },
-    "trust": {
-      "type": "icon-features",
-      "blocks": {
-        "f1": {
-          "type": "feature",
-          "settings": {
-            "icon": "certificate",
-            "title": "100% 925 BIS Hallmarked",
-            "body": "Assayed purity with digital QR certificate"
-          }
-        },
-        "f2": {
-          "type": "feature",
-          "settings": {
-            "icon": "temple",
-            "title": "Pran Pratishtha Ready",
-            "body": "Consecrated unboxing with sacred roli & chandan"
-          }
-        },
-        "f3": {
-          "type": "feature",
-          "settings": {
-            "icon": "truck",
-            "title": "Insured Express Delivery",
-            "body": "Guaranteed arrival before Ganesh Sthapana"
-          }
-        },
-        "f4": {
-          "type": "feature",
-          "settings": {
-            "icon": "refresh",
-            "title": "Lifetime Silver Card",
-            "body": "Assured net weight exchange across Silver Play"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "eyebrow": "",
-        "heading": "",
-        "bg_color": "#f2e8d0"
-      }
+    "offer": {
+      "type": "christmas-offer",
+      "settings": {}
     }
   },
   "order": [
-    "campaign",
-    "trust"
+    "offer"
   ]
 }
