@@ -16,9 +16,14 @@
         "banner_image": "shopify://shop_images/ChatGPT_Image_Jun_20_2026_06_07_08_PM.webp",
         "per_page": 24
       }
+    },
+    "reviews": {
+      "type": "reviews-strip",
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "reviews"
   ]
 }

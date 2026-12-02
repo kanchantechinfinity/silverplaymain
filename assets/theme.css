@@ -2217,3 +2217,8 @@ html body .header .header__logo img, html body .header--light .header__logo img,
   .heritage-sec:not(:has(.heritage-sec__wash[style*="rgba(36"])):not(:has(.heritage-sec__wash[style*="rgba(58"])) .heritage-sec__bg { opacity: .25; }
   .heritage-sec:not(:has(.heritage-sec__wash[style*="rgba(36"])):not(:has(.heritage-sec__wash[style*="rgba(58"])) :is(h2, h3, .eyebrow, .lede, .section-head p) { text-shadow: 0 0 14px rgba(242,232,208,.95); }
 }
+
+/* Judge.me badges (star rating under the PDP title and on product cards) */
+.buybox__jm { margin-top: .5rem; }
+.card__jm { display: flex; justify-content: center; margin: 0 0 .5rem; }
+.card__jm:empty { display: none; }

@@ -308,6 +308,7 @@
         "wash": "rgba(242,232,208,0.35)"
       }
     },
+    "reviews_strip": { "type": "reviews-strip", "settings": {} },
     "testimonials": {
       "type": "testimonials",
       "blocks": {
@@ -669,6 +670,7 @@
     "royal_simplicity",
     "archive_treasure",
     "testimonials",
+    "reviews_strip",
     "banner_Q6YcY4",
     "best_sellers",
     "home_offer",

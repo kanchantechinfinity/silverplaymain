@@ -42,6 +42,7 @@
         </span>
       {%- endif -%}
     </p>
+    <div class="jdgm-widget jdgm-preview-badge card__jm" data-id="{{ product.id }}"></div>
     <span class="card__buy{% unless product.available %} card__buy--soldout{% endunless %}">
       {%- if product.available -%}{{ settings.card_cta_label | default: 'Buy Now' }}{%- else -%}Sold Out{%- endif -%}
     </span>

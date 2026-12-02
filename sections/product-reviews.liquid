@@ -52,12 +52,8 @@
       </div>
     {%- endif -%}
 
-    {%- if rating == 0 -%}
-      <div class="reviews__empty">
-        <p style="font-family:var(--font-display);font-size:.95rem;color:rgba(36,26,16,.7)">{{ section.settings.empty_title }}</p>
-        <p class="lede mt-2" style="font-size:.85rem">{{ section.settings.empty_body }}</p>
-      </div>
-    {%- endif -%}
+    {%- comment -%} Judge.me: written reviews, photo reviews, review form and its own empty state. {%- endcomment -%}
+    <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget mt-8" data-id="{{ product.id }}"></div>
 
     {%- comment -%}App blocks let a review app inject its own review list here.{%- endcomment -%}
     {%- for block in section.blocks -%}
@@ -72,10 +68,7 @@
 {
   "name": "Ratings summary",
   "tag": "section",
-  "settings": [
-    { "type": "text", "id": "empty_title", "label": "Empty state title", "default": "No written reviews yet" },
-    { "type": "text", "id": "empty_body", "label": "Empty state body", "default": "Be the first to share how you wear this piece." }
-  ],
+  "settings": [],
   "blocks": [{ "type": "@app" }]
 }
 {% endschema %}

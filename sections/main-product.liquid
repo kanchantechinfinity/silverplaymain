@@ -72,6 +72,9 @@
 
           <h1 class="buybox__title">{{ product.title }}</h1>
 
+          {%- comment -%} Judge.me star rating + review count (links to the reviews below) {%- endcomment -%}
+          <div class="jdgm-widget jdgm-preview-badge buybox__jm" data-id="{{ product.id }}"></div>
+
           {%- if rating > 0 -%}
             <a href="#reviews" class="buybox__rating">
               {% render 'stars', rating: rating, size: 13 %}

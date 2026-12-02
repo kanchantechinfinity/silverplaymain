@@ -1,0 +1,47 @@
+{%- comment -%}
+  Customer reviews strip for the home page and collection pages.
+  Add a Judge.me block (e.g. Featured / Reviews carousel, All reviews rating)
+  in the theme editor: this section hosts app blocks. If no block renders
+  anything yet (no reviews published), the whole section hides itself.
+{%- endcomment -%}
+<section class="reviews-strip" data-reviews-strip style="padding-block:5rem;background:var(--sp-bone);border-top:1px solid var(--sp-line)" hidden>
+  <div class="wrap wrap--tight text-center">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="h-sec mt-4" data-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
+  </div>
+  <div class="wrap mt-8" data-reviews-strip-body>
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        <div {{ block.shopify_attributes }}>{% render block %}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var s = document.currentScript.previousElementSibling;
+    if (!s) return;
+    var body = s.querySelector('[data-reviews-strip-body]');
+    function check() {
+      var has = body && body.querySelector('.jdgm-widget, .jdgm-carousel, .jdgm-all-reviews-rating, .jdgm-medals, [class*="jdgm-"]');
+      var filled = has && (has.textContent || '').trim().length > 0;
+      if (filled) { s.hidden = false; return true; }
+      return false;
+    }
+    if (window.Shopify && Shopify.designMode) { s.hidden = false; return; }
+    var tries = 0, t = setInterval(function () { if (check() || ++tries > 20) clearInterval(t); }, 500);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Loved by our customers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real words, real silver" }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Customer reviews" }]
+}
+{% endschema %}
