@@ -2196,8 +2196,8 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 /* Collection hero: the SEO intro paragraph sits under the title and stays readable */
 .pagehero--collection { padding-top: calc(var(--hdr-h, 8rem) + 3.5rem); }
 @media (min-width: 768px) { .pagehero--collection { padding-top: calc(var(--hdr-h, 8rem) + 5rem); } }
-.pagehero--collection .pagehero__desc { max-width: 46rem; font-size: 1.05rem; line-height: 1.65; text-shadow: 0 1px 14px rgba(20,10,4,.65); }
-.pagehero--collection .pagehero__desc, .pagehero--collection .pagehero__desc * { color: rgba(250,240,218,.94) !important; }
+.pagehero--collection .pagehero__desc { max-width: 46rem; font-size: 1.05rem; line-height: 1.65; text-shadow: none; }
+.pagehero--collection .pagehero__desc, .pagehero--collection .pagehero__desc * { color: rgba(36,26,16,.82) !important; }
 @media (max-width: 640px) { .pagehero--collection .pagehero__desc { font-size: .95rem; line-height: 1.6; } }
 .buybox__sku { margin: .6rem 0 0; font-family: var(--font-body); font-size: .85rem; letter-spacing: .04em; color: rgba(36,26,16,.6); }
 .buybox__sku[hidden] { display: none; }
@@ -2349,11 +2349,3 @@ html body .header .header__logo img, html body .header--light .header__logo img,
   border-radius: 999px !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
 
-/* Collection hero: soft light Indian-pattern banner, dark text */
-.pagehero--collection { background: #f5e9d6; }
-.pagehero--collection .pagehero__media img { opacity: 1; }
-.pagehero--collection .pagehero__media::after { display: none; }
-.pagehero--collection .pagehero__title { color: var(--sp-ink); }
-.pagehero--collection .eyebrow { color: var(--sp-gold-deep); }
-.pagehero--collection .pagehero__desc { text-shadow: none; }
-.pagehero--collection .pagehero__desc, .pagehero--collection .pagehero__desc * { color: rgba(36,26,16,.82) !important; }

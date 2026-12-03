@@ -2,10 +2,10 @@
   Interior page banner: a real image behind a dark scrim, the header sits
   transparent over it. Params: eyebrow, heading, image, description, min_height, focus (CSS object-position for the banner), fallback (asset filename used when no image is set), tone ('light' for a bright image: dark text, soft light veil)
 {%- endcomment -%}
-<section class="pagehero{% if tone == 'light' %} pagehero--light{% endif %}{% if modifier != blank %} {{ modifier }}{% endif %}" data-page-hero style="min-height: {{ min_height | default: '52vh' }}">
+<section class="pagehero{% if tone == 'light' or modifier contains 'pagehero--collection' %} pagehero--light{% endif %}{% if modifier != blank %} {{ modifier }}{% endif %}" data-page-hero style="min-height: {{ min_height | default: '52vh' }}">
   <div class="pagehero__media">
     {%- if modifier contains 'pagehero--collection' -%}
-      <img src="{{ 'collection-hero-bg.svg' | asset_url }}" alt="" width="2100" height="600" loading="eager" fetchpriority="high">
+      <img src="{{ 'heritage-mandala-corner.jpg' | asset_url }}" alt="" width="1600" height="1000" loading="eager" fetchpriority="high">
     {%- elsif image != blank -%}
       <img src="{{ image | image_url: width: 2000 }}" alt="{{ heading | escape }}" width="2000" height="1200" loading="eager" fetchpriority="high"{% if focus != blank %} style="object-position: {{ focus }}"{% endif %}>
     {%- else -%}
