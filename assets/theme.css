@@ -2348,3 +2348,12 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 #judgeme_product_reviews .jm-sort-filter, #judgeme_product_reviews .jm-sort-filter--compact {
   border-radius: 999px !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
+
+/* Collection hero: soft light Indian-pattern banner, dark text */
+.pagehero--collection { background: #f5e9d6; }
+.pagehero--collection .pagehero__media img { opacity: 1; }
+.pagehero--collection .pagehero__media::after { display: none; }
+.pagehero--collection .pagehero__title { color: var(--sp-ink); }
+.pagehero--collection .eyebrow { color: var(--sp-gold-deep); }
+.pagehero--collection .pagehero__desc { text-shadow: none; }
+.pagehero--collection .pagehero__desc, .pagehero--collection .pagehero__desc * { color: rgba(36,26,16,.82) !important; }
