@@ -2349,3 +2349,9 @@ html body .header .header__logo img, html body .header--light .header__logo img,
   border-radius: 999px !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
 
+
+/* Collection pages: product area matches the All Collections parchment (bone + soft gold/rose glows) */
+.template-collection #MainContent {
+  background-color: var(--sp-bone);
+  background-image: radial-gradient(circle at 12% 8%, rgba(201,163,92,.16), transparent 38%), radial-gradient(circle at 90% 92%, rgba(138,32,24,.07), transparent 40%);
+}
