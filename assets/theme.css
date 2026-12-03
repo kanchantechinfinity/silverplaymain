@@ -2365,3 +2365,11 @@ html body .header .header__logo img, html body .header--light .header__logo img,
   background: linear-gradient(90deg, rgba(245,236,214,.97) 0%, rgba(245,236,214,.95) 52%, rgba(245,236,214,.45) 68%, rgba(245,236,214,0) 86%);
 }
 .pagehero--collection.pagehero--light::after { height: 40%; background: linear-gradient(to bottom, rgba(242,232,208,0), var(--sp-bone)); }
+
+/* Collection hero: half the vertical padding */
+.pagehero--collection.pagehero--light { padding-top: calc(var(--hdr-h, 8rem) + 1.75rem); }
+.pagehero--collection .pagehero__body { padding-bottom: 1.75rem; }
+@media (min-width: 768px) {
+  .pagehero--collection.pagehero--light { padding-top: calc(var(--hdr-h, 8rem) + 2.5rem); }
+  .pagehero--collection .pagehero__body { padding-bottom: 2.5rem; }
+}
