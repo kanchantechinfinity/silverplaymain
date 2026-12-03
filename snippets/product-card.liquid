@@ -19,10 +19,15 @@
   if product.media.size > 1 and settings.card_show_second_image
     assign alt_image = product.media[1].preview_image
   endif
+  assign xh = product.collections | map: 'handle'
+  assign now_s = 'now' | date: '%s' | plus: 0
   assign on_sale = false
-  if product.compare_at_price > product.price
+  assign disp_price = product.price
+  assign disp_was = product.price
+  if now_s < 1799000999 and xh contains 'earrings' or xh contains 'necklace'
     assign on_sale = true
-    assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+    assign disp_price = product.price | times: 0.9 | round
+    assign discount = 10
   endif
   assign chip = product.metafields.custom.chip.value | default: product.type
 -%}
@@ -30,8 +35,8 @@
   <div class="card__body">
     <h3 class="card__title">{{ product.title }}</h3>
     <p class="card__price">
-      {%- if on_sale -%}<span class="card__was">{{ product.compare_at_price | money }}</span>{%- endif -%}
-      <span>{{ product.price | money }}</span>
+      {%- if on_sale -%}<span class="card__was">{{ disp_was | money }}</span>{%- endif -%}
+      <span>{{ disp_price | money }}</span>
     </p>
     <div class="jdgm-widget jdgm-preview-badge card__jm" data-id="{{ product.id }}"></div>
     <span class="card__buy{% unless product.available %} card__buy--soldout{% endunless %}">

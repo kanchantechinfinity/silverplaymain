@@ -12,18 +12,35 @@
 </section>
 <script>setTimeout(function () { location.replace({{ routes.root_url | json }}); }, 1500);</script>
 {%- else -%}
+{%- if product.handle == 'diwali-hamper' -%}
+  {%- comment -%} The Festive Hamper is sold through the "Choose your hamper" page; send visitors to the right hamper there. {%- endcomment -%}
+  {%- capture hp_map -%}{% render 'hamper-search', mode: 'map' %}{%- endcapture -%}
+  <script>
+    (function () {
+      try {
+        var map = {{ hp_map | strip | default: '{}' }};
+        var v = new URLSearchParams(location.search).get('variant');
+        var i = v && map[v] !== undefined ? '?h=' + map[v] : '';
+        location.replace('/pages/diwali-hamper' + i);
+      } catch (e) {}
+    })();
+  </script>
+{%- endif -%}
 {%- liquid
   assign v = product.selected_or_first_available_variant
-  assign rating = product.metafields.reviews.rating.value.rating | default: 0
-  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
   assign chip = product.metafields.custom.chip.value | default: product.type
+  assign xh = product.collections | map: 'handle'
+  assign now_s = 'now' | date: '%s' | plus: 0
   assign on_sale = false
-  if v.compare_at_price > v.price
+  assign disp_price = v.price
+  if now_s < 1799000999 and xh contains 'earrings' or xh contains 'necklace'
     assign on_sale = true
-    assign discount = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+    assign disp_price = v.price | times: 0.9 | round
+    assign discount = 10
   endif
 -%}
 
+{%- comment -%} price display: strike-through + online-payment note {%- endcomment -%}
 <div class="pdp">
   <div class="wrap wrap--narrow" style="max-width:1400px">
     <nav aria-label="Breadcrumb" class="breadcrumb">
@@ -58,23 +75,21 @@
 
           <h1 class="buybox__title">{{ product.title }}</h1>
 
-          {%- if rating > 0 -%}
-            <a href="#reviews" class="buybox__rating">
-              {% render 'stars', rating: rating, size: 13 %}
-              <span>{{ rating }} ({{ rating_count }} reviews)</span>
-            </a>
-          {%- endif -%}
+          {%- comment -%} Judge.me star rating and review count, links to the reviews section {%- endcomment -%}
+          <div class="jdgm-widget jdgm-preview-badge buybox__jm" data-id="{{ product.id }}"></div>
 
-        <p class="buybox__price">
-  <span class="buybox__was" data-variant-compare {% unless on_sale %}hidden{% endunless %}>{{ v.compare_at_price | money }}</span>
-  <span data-variant-price>{{ v.price | money }}</span>
-</p>
-<div class="buybox__ticket">
-  <span style="display:grid;place-items:center;height:2rem;width:2rem;flex:none;border-radius:999px;border:1px solid rgba(138,106,46,.4);color:var(--sp-gold-deep)" aria-hidden="true">
-    {% render 'icon', name: 'gift' %}
-  </span>
-  <p><strong>Extra 5% off</strong> on online payment, applied automatically at checkout.</p>
-</div>
+
+          <p class="buybox__price">
+            <span class="buybox__was" data-variant-compare {% unless on_sale %}hidden{% endunless %}>{{ v.price | money }}</span>
+            <span data-variant-price>{{ disp_price | money }}</span>
+          </p>
+          <div class="buybox__ticket">
+            <span style="display:grid;place-items:center;height:2rem;width:2rem;flex:none;border-radius:999px;border:1px solid rgba(138,106,46,.4);color:var(--sp-gold-deep)" aria-hidden="true">
+              {% render 'icon', name: 'gift' %}
+            </span>
+            <p><strong>Extra 5% off</strong> on online payment, applied automatically at checkout.</p>
+          </div>
+          <p class="buybox__tax">{{ settings.pdp_tax_note }}</p>
 
           {%- if settings.pdp_savings_note != blank -%}
             <div class="buybox__ticket">
@@ -103,8 +118,8 @@
               <script type="application/json" data-variant-json>
                 [
                   {%- for variant in product.variants -%}
-                    {"id": {{ variant.id }}, "options": {{ variant.options | json }}, "price": {{ variant.price }},
-                     "compare_at_price": {{ variant.compare_at_price | default: 0 }}, "available": {{ variant.available }}, "media": {{ variant.featured_media.id | default: 0 }}, "sku": {{ variant.sku | json }}}{%- unless forloop.last -%},{%- endunless -%}
+                    {"id": {{ variant.id }}, "options": {{ variant.options | json }}, "price": {% if on_sale %}{{ variant.price | times: 0.9 | round }}{% else %}{{ variant.price }}{% endif %},
+                     "compare_at_price": {% if on_sale %}{{ variant.price }}{% else %}0{% endif %}, "available": {{ variant.available }}, "media": {{ variant.featured_media.id | default: 0 }}, "sku": {{ variant.sku | json }}}{%- unless forloop.last -%},{%- endunless -%}
                   {%- endfor -%}
                 ]
               </script>

@@ -9,7 +9,7 @@
   assign price = target.price
   assign compare = target.compare_at_price
 -%}
-{%- if compare > price -%}
+{%- if false and compare > price -%}
   <span class="card__was" data-variant-compare>{{ compare | money }}</span>
 {%- else -%}
   <span class="card__was" data-variant-compare hidden></span>
