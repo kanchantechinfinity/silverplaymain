@@ -31,7 +31,7 @@
   assign chip = product.metafields.custom.chip.value | default: product.type
   assign on_sale = false
   if v.compare_at_price > v.price
-    assign on_sale = false
+    assign on_sale = true
     assign discount = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
   endif
 -%}
@@ -75,9 +75,15 @@
 
 
           <p class="buybox__price">
-            <span data-variant-price>{{ v.price | money }}</span>
             <span class="buybox__was" data-variant-compare {% unless on_sale %}hidden{% endunless %}>{{ v.compare_at_price | money }}</span>
+            <span data-variant-price>{{ v.price | money }}</span>
           </p>
+          <div class="buybox__ticket">
+            <span style="display:grid;place-items:center;height:2rem;width:2rem;flex:none;border-radius:999px;border:1px solid rgba(138,106,46,.4);color:var(--sp-gold-deep)" aria-hidden="true">
+              {% render 'icon', name: 'gift' %}
+            </span>
+            <p><strong>Extra 5% off</strong> on online payment, applied automatically at checkout.</p>
+          </div>
           <p class="buybox__tax">{{ settings.pdp_tax_note }}</p>
 
           {%- if settings.pdp_savings_note != blank -%}

@@ -1064,7 +1064,7 @@
         var skuEl = $("[data-variant-sku]");
         if (skuEl) { var skuVal = $("[data-variant-sku-val]", skuEl); if (skuVal) skuVal.textContent = match.sku || ""; skuEl.hidden = !match.sku; }
         if (wasEl) {
-          if (false && match.compare_at_price > match.price) {
+          if (match.compare_at_price && match.compare_at_price > match.price) {
             wasEl.textContent = money(match.compare_at_price); wasEl.hidden = false;
           } else { wasEl.hidden = true; }
         }
