@@ -166,6 +166,16 @@
             {%- endif -%}
           {%- endform -%}
 
+          <div class="confidence">
+            <h2 class="confidence__title">Shop With Confidence</h2>
+            <ul class="confidence__grid">
+              <li><span class="confidence__icon">{% render 'icon', name: 'certificate', size: 22 %}</span><strong>Genuine 925 Silver</strong><span>Authenticity assurance</span></li>
+              <li><span class="confidence__icon">{% render 'icon', name: 'shield', size: 22 %}</span><strong>Secure Checkout</strong><span>Protected payments</span></li>
+              <li><span class="confidence__icon">{% render 'icon', name: 'truck', size: 22 %}</span><strong>Reliable Delivery</strong><span>Order tracking available</span></li>
+              <li><span class="confidence__icon">{% render 'icon', name: 'refresh', size: 22 %}</span><strong>Easy Returns</strong><span>As per return policy</span></li>
+            </ul>
+          </div>
+
           {%- if settings.pdp_show_pincheck -%}
             <div class="buybox__box" data-pincheck>
               <p>Check Delivery Time</p>
