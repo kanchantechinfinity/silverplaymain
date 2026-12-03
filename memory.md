@@ -331,3 +331,26 @@ almost always this, not missing data.** Check `getComputedStyle(el).opacity` fir
 - Sequel quirks: pickUpTime is required (code 105) despite docs; response key is `docket_number`; format = Secure-Ecommerce, D&J, vulnerable; min weight 400 g; no COD.
 - Shopify setting changed: Checkout > Order processing now "Don't fulfill automatically" (was auto-fulfil, which blocked tracking).
 - To go live: set SEQUEL_BASE=https://sequel247.com and SEQUEL_TOKEN=production token (Cloudflare). Phone must be required at checkout.
+
+## Diya stock + Sequel pickup (Nov 2026)
+- Diya pairs: stock counted in packs; pieces per stone / 2. Same-stone pack uses 2 pieces. Total 188 pieces = 94 packs. Zoho must hold same numbers or hourly sync overwrites Shopify.
+- Zoho: 4 diya items (AM-AM, RQ-AM, RQ-RQ, RQ-TE) cannot become Inventory type (have transactions); use rename-old-SKU + new item workaround.
+- Sequel pickup address = whatever is saved under store code MUMSPLY in Sequel Address Book (edit via pencil icon). Now 3507 Piramal Mahalaxmi South Tower. Worker var SEQUEL_STORE_CODE.
+- Cancel a Sequel test booking: Shipments > Pending Pickups > x on the row; then clean Shopify tag/fulfilment.
+
+## Navigation (Nov 2026)
+- Mobile drawer menu = Shopify menu `responsive-mobile-menu`; desktop header menu = `silver-play-menu` (mega nav trigger "Women", link groups in theme mega-nav.liquid). Edit via Online Store > Navigation or menuUpdate (send full item list with ids).
+- Necklace collection `necklace` exists but is empty until products are added.
+
+## Christmas draft theme (Nov 2026)
+- Draft theme id 189450551405 "Christmas 2026 (DRAFT)" = live theme copy + christmas layer (css, snippet, layout edit). To switch a theme's Christmas off: remove christmas.css link + `render 'christmas'` in layout/theme.liquid. Theme file writes are allowed only on unpublished themes via themeFilesUpsert.
+
+## Christmas draft additions (Nov 2026)
+- Pop-up + trees + denser snow live in snippets/christmas.liquid and assets/xm-tree.svg of draft theme 189450551405. Preview: https://silverplay.in/?preview_theme_id=189450551405 (add &xmpopup=1 to re-show the pop-up; it shows once per session).
+- Footer ::after grain on the live theme is overridden in the draft for the trees; remove `render 'christmas'` to disable everything.
+
+- Christmas 2026 campaign is live (10% auto discount to 3 Jan 2027). Offer page /pages/christmas-offer. Remove layer after 3 Jan (see BUILD_LOG). International shipping flat INR 4,500 active; Razorpay international payments must be enabled in Razorpay dashboard.
+
+## Liquid gotcha (2026-12-03)
+- Never put `'{}'` inside `{{ ... }}` (e.g. `default: '{}'`): Shopify's editor/sync rejects the file ("not properly terminated with regexp") and GitHub->Shopify sync silently skips it. Build with `'{' | append: '}'` in a `{% assign %}` instead.
+- Extra 5% online discount = automatic order discount (id DiscountAutomaticNode/1551522267245); Christmas 10% (Earrings+Necklace collections) ends 3 Jan 2027 — price display logic in product-card/main-product/quickview uses epoch 1799000999.

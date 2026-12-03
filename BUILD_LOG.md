@@ -746,3 +746,60 @@ Awaiting change requests from the user.
 - Built/deployed Cloudflare worker `sequel-booking`; Dev Dashboard app + orders/update webhook; order tag `sequel-book` = approval.
 - Fixed Sequel quirks (pickUpTime required, docket_number key). Test order #1063 booked, fulfilled with tracking, email received.
 - Turned off Shopify auto-fulfilment. Pending: production token switch, phone-required checkout, rotate tokens pasted in chat.
+
+## 2026-11-20 Diya stock + Sequel pickup
+- Diya pair product (64 variants, SKU DIYA-XX-YY) stock set in Shopify = 94 packs from piece counts (BA26 CQ30 AM31 GA3 TE11 YH31 RQ25 LL31 = 188 pieces; 1 pack = 1 piece of each stone, same-stone pack = 2). Allocation: `diya_stock_allocation.csv`.
+- Zoho (stock master): 85/94 entered via one Stock Adjustment ("Stocktaking results"). Pending 9 packs: DIYA-AM-AM 5, RQ-AM 1, RQ-RQ 2, RQ-TE 1 (items have transactions, cannot become Inventory). Fix: rename old SKU to -OLD, inactive, create new Inventory item, adjust.
+- Opening-stock import failed (needs positive rate); Item Type change fails for items with transactions.
+- Sequel pickup: store code MUMSPLY edited by client in Sequel Address Book to 3507 Piramal Mahalaxmi South Tower, Mumbai 400011. Verified on production test docket 0744856745 (label + Pending Pickups). Worker label links expire in 40 min. Sequel bills min 400 g.
+
+## 2026-11-23 Mobile menu: Mangalsutra + Necklace under Women
+- Mobile drawer uses Shopify menu `responsive-mobile-menu` (set in header section settings). Added under Women: Mangalsutra -> /collections/mangalsutra-collection (existing, 6 products), Necklace -> /collections/necklace.
+- Created collection "Necklace" (handle `necklace`), EMPTY, published to Online Store only. Add products to it (no necklace products exist yet; only mangalsutras).
+- Desktop mega nav (snippets/mega-nav.liquid link groups) not changed.
+
+## 2026-11-24 Christmas draft theme
+- Duplicated the live theme (silverplaymain/main, id 186673463405, untouched) into unpublished "Christmas 2026 (DRAFT)" id 189450551405. NOT connected to GitHub; do not push this to main.
+- Added only: assets/christmas.css, snippets/christmas.liquid; edited layout/theme.liquid (css link, `render 'christmas'`, theme-color #143a29). Backup copies in `christmas-theme-backup/` (untracked).
+- Look: red/green marquee with greeting + snowflake separators, string of lights under header, falling snow (off for reduced motion), hero glow + "Merry Christmas" pill, gold snowflake pattern on sections, pine-green footer, Diwali hamper button hidden.
+- Preview: https://silverplay.in/?preview_theme_id=189450551405 . Publish only on user's go-ahead (Online Store > Themes > Publish). Live theme layout checksum verified unchanged.
+- 2026-11-24 (later): added home-page section decor to the draft only: pine-and-bauble garland across the top and pine sprigs with berries in the bottom corners of the content sections (not the pinned carousels or Popular Searches), plus the gold snowflake pattern already on `.heritage-sec`. Checked at 1280 and 375 widths: text starts 90px+ below the garland. Live theme untouched.
+- 2026-11-24: fixed red section labels on dark sections (red eyebrow now only on light sections; dark ones gold).
+- 2026-11-24: Christmas photo backgrounds (draft theme only). Free Pexels photos 704218 (felt snowman on pine tree) and 753500 (three snowmen, warm lights), saved as theme assets xm-snowman-pine.jpg (118 KB) / xm-snowman-trio.jpg (193 KB), shown faded under a cream/brown veil on Find Your Pick, Shop By Occasion, Instagram and Celebs sections. New snippet `christmas-bg.liquid` rendered in <head> on the home page only (layout edit). Not used: Pexels 6102578 (blue/silver) and 263875 (purple bokeh), off-palette. Copies in `christmas-theme-backup/`.
+- 2026-11-24: removed the header string of lights (it overlapped the hero heading on small screens).
+
+## 2026-11-26 Christmas draft: pop-up, tree, realistic snow
+- Draft theme 189450551405 only (live theme untouched). Files: snippets/christmas.liquid (rewritten), assets/xm-tree.svg (new). Backups in christmas-theme-backup/.
+- Pop-up: "Merry Christmas" greeting with animated tree + gift CTA, home page only, once per browser session (sessionStorage `xm-pop-2026`), opens after 1.8 s, closes on x / Maybe later / backdrop / Esc. Force it with `?xmpopup=1`.
+- Snow: 120 flakes desktop / 55 mobile in 3 depths (far, mid, near blurred), soft glow so visible on cream sections; layer raised above header (z-index 60).
+- Footer: snow cap on top edge + a lit tree on each side (desktop). Footer now `overflow-x: clip; overflow-y: visible; z-index: 5`; theme's `.footer.grain::after` grain (opacity .05) replaced by the trees.
+
+## 2026-11-30 Necklace back in mobile menu
+- `necklace` collection now has 19 products. Added "Necklace" to `responsive-mobile-menu` under Women, after Mangalsutra (menuUpdate, full tree resent, no other items changed). Desktop `silver-play-menu` Women mega-nav (theme mega-nav.liquid) still has no Mangalsutra/Necklace.
+
+## 2026-11-30 Desktop mega-nav: Festive tile -> Necklace
+- Women mega panel 4th tile changed from Festive to Necklace: `config/settings_data.json` mega_featured (festive-wedding-collection -> necklace) and fallbacks in `snippets/mega-nav.liquid`. "Festive" link column below the tiles unchanged. Edited locally, not yet pushed.
+
+## 2026-11-30 Diwali Hamper -> Festive Hamper
+- Theme text: 25 replacements in 10 files (fresh-edit, hamper-builder, hamper-search, main-product, featured-collection, coin-offer, campaign-data, index.json, theme.css, theme.js). Pushed as 7fd4661.
+- Shopify: product + page title "Festive Hamper"; variant names "Raajsi Festive Hamper", "Shree Samriddhi Festive Hamper" (theme data matches by name, so keep in sync).
+- Handles/URLs unchanged: product `diwali-hamper`, page `/pages/diwali-hamper` (template suffix diwali-hampers).
+
+## 2026-11-30 Two products set to draft
+- Cut-Out Leaf Pendant (₹3,999, cut-out-leaf-pendant) and Black Thread Leaf Necklace (₹3,900, black-thread-leaf-necklace) set to DRAFT (hidden from storefront and Necklace collection). Re-activate in Products to restore.
+- Pending (blocked by auto-mode, awaiting user approval): hamper URL rename diwali-hamper -> festive-hamper (theme edits uncommitted in repo; Shopify handle rename not run).
+
+## 2026-11-30 Christmas go-live + international shipping
+- International shipping method (INR 4,500 flat) activated in General profile; International market already active (incl. GB).
+- 3 products set ACTIVE: Thewa Raindrop, Twin Line Minimalist, Crystal Butterfly Wing earrings.
+- Discount: automatic "Christmas - 10% off earrings & necklaces" (collections earrings + necklace), 1 Dec 2026 00:00 IST to 3 Jan 2027 23:59 IST.
+- Pushed 88351c1: hero slide (assets xm-banner-desktop/mobile.jpg, cinematic-hero asset_desktop setting), page /pages/christmas-offer (section christmas-offer, template page.christmas-offer.json), christmas.css/snippets (snow, trees), offer-popup now shows Christmas discount (always:true). Page published.
+- To remove after 3 Jan: delete hero slide_xmas26, remove christmas.css link + `render 'christmas'` in layout/theme.liquid, restore popup settings.
+- Still local/uncommitted: hamper URL rename diwali-hamper -> festive-hamper (awaiting approval).
+
+## 2026-12-03 — Online-payment 5% offer, 7-day claim window, price display
+- Shopify automatic discount "Extra 5% off - online payment" (order class, combines with product + shipping discounts; stacks after Christmas 10%).
+- Marquee item, PDP note. Price display: Earrings/Necklace collections show struck price + 10% price until 3 Jan 2027 (matches Christmas checkout discount); compare-at ignored elsewhere (PDP JSON feeds variant JS).
+- Claim window 24h/48h -> 7 days across theme text + schema (merchantReturnDays 7). Shopify Refund policy + /pages/returns must be edited by hand (no write_legal_policies scope).
+- Necklaces (type Necklace/Back Necklace) set to qty 1, tracking on.
+- Root cause of stuck sections/main-product.liquid sync: Liquid syntax error (`default: '{}'` inside {{ }}) — fixed in 3e8c076.
