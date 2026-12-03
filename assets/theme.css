@@ -2353,7 +2353,7 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 /* Collection pages: product area matches the All Collections parchment (bone + soft gold/rose glows) */
 .template-collection #MainContent {
   background-color: var(--sp-bone);
-  background-image: radial-gradient(circle at 12% 8%, rgba(201,163,92,.16), transparent 38%), radial-gradient(circle at 90% 92%, rgba(138,32,24,.07), transparent 40%);
+  background-image: radial-gradient(circle at 10% 62%, rgba(201,163,92,.14), transparent 34%), radial-gradient(circle at 90% 92%, rgba(138,32,24,.06), transparent 36%);
 }
 
 /* Collection pages: tan balcony photo behind the grid removed (parchment shows through); hero copy left-aligned and blended */
@@ -2373,3 +2373,7 @@ html body .header .header__logo img, html body .header--light .header__logo img,
   .pagehero--collection.pagehero--light { padding-top: calc(var(--hdr-h, 8rem) + 2.5rem); }
   .pagehero--collection .pagehero__body { padding-bottom: 2.5rem; }
 }
+
+/* Collection pages: keep the first screen below the hero a flat bone so there is no seam (mobile toolbar included) */
+.template-collection .shop__toolbar { background: transparent; }
+.template-collection .shop { background: transparent; }
