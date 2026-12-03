@@ -12,22 +12,10 @@
 </section>
 <script>setTimeout(function () { location.replace({{ routes.root_url | json }}); }, 1500);</script>
 {%- else -%}
-{%- if product.handle == 'diwali-hamper' -%}
-  {%- comment -%} The Festive Hamper is sold through the "Choose your hamper" page; send visitors to the right hamper there. {%- endcomment -%}
-  {%- capture hp_map -%}{% render 'hamper-search', mode: 'map' %}{%- endcapture -%}
-  <script>
-    (function () {
-      try {
-        var map = {{ hp_map | strip | default: '{}' }};
-        var v = new URLSearchParams(location.search).get('variant');
-        var i = v && map[v] !== undefined ? '?h=' + map[v] : '';
-        location.replace('/pages/diwali-hamper' + i);
-      } catch (e) {}
-    })();
-  </script>
-{%- endif -%}
 {%- liquid
   assign v = product.selected_or_first_available_variant
+  assign rating = product.metafields.reviews.rating.value.rating | default: 0
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
   assign chip = product.metafields.custom.chip.value | default: product.type
   assign on_sale = false
   if v.compare_at_price > v.price
@@ -36,7 +24,6 @@
   endif
 -%}
 
-{%- comment -%} price display: strike-through + online-payment note {%- endcomment -%}
 <div class="pdp">
   <div class="wrap wrap--narrow" style="max-width:1400px">
     <nav aria-label="Breadcrumb" class="breadcrumb">
@@ -71,21 +58,23 @@
 
           <h1 class="buybox__title">{{ product.title }}</h1>
 
-          {%- comment -%} Judge.me star rating and review count, links to the reviews section {%- endcomment -%}
-          <div class="jdgm-widget jdgm-preview-badge buybox__jm" data-id="{{ product.id }}"></div>
+          {%- if rating > 0 -%}
+            <a href="#reviews" class="buybox__rating">
+              {% render 'stars', rating: rating, size: 13 %}
+              <span>{{ rating }} ({{ rating_count }} reviews)</span>
+            </a>
+          {%- endif -%}
 
-
-          <p class="buybox__price">
-            <span class="buybox__was" data-variant-compare {% unless on_sale %}hidden{% endunless %}>{{ v.compare_at_price | money }}</span>
-            <span data-variant-price>{{ v.price | money }}</span>
-          </p>
-          <div class="buybox__ticket">
-            <span style="display:grid;place-items:center;height:2rem;width:2rem;flex:none;border-radius:999px;border:1px solid rgba(138,106,46,.4);color:var(--sp-gold-deep)" aria-hidden="true">
-              {% render 'icon', name: 'gift' %}
-            </span>
-            <p><strong>Extra 5% off</strong> on online payment, applied automatically at checkout.</p>
-          </div>
-          <p class="buybox__tax">{{ settings.pdp_tax_note }}</p>
+        <p class="buybox__price">
+  <span class="buybox__was" data-variant-compare {% unless on_sale %}hidden{% endunless %}>{{ v.compare_at_price | money }}</span>
+  <span data-variant-price>{{ v.price | money }}</span>
+</p>
+<div class="buybox__ticket">
+  <span style="display:grid;place-items:center;height:2rem;width:2rem;flex:none;border-radius:999px;border:1px solid rgba(138,106,46,.4);color:var(--sp-gold-deep)" aria-hidden="true">
+    {% render 'icon', name: 'gift' %}
+  </span>
+  <p><strong>Extra 5% off</strong> on online payment, applied automatically at checkout.</p>
+</div>
 
           {%- if settings.pdp_savings_note != blank -%}
             <div class="buybox__ticket">
