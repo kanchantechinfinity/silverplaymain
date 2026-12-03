@@ -85,7 +85,16 @@
     </div>
     {%- if neck != blank and neck.products.size > 0 -%}
     <div class="xo-trio" data-reveal data-delay="0.15">
-      {%- for product in neck.products limit: 3 -%}
+      {%- assign trio_slots = '0,1,2' | split: ',' -%}
+      {%- for slot in trio_slots -%}
+        {%- if slot == '1' and earr != blank and earr.products.size > 0 -%}
+          {%- assign product = earr.products.first -%}
+        {%- else -%}
+          {%- assign neck_i = slot | plus: 0 -%}
+          {%- if slot == '2' and earr != blank and earr.products.size > 0 -%}{%- assign neck_i = 1 -%}{%- endif -%}
+          {%- assign product = neck.products[neck_i] -%}
+        {%- endif -%}
+        {%- if product == blank -%}{%- continue -%}{%- endif -%}
         <a class="xo-trio__item" href="{{ product.url }}">
           <span class="xo-trio__img"><img src="{{ product.featured_media | image_url: width: 360, height: 482, crop: 'center' }}" alt="{{ product.title | escape }}" width="360" height="482" loading="eager" decoding="async"></span>
           <span class="xo-trio__name">{{ product.title | truncate: 34 }}</span>
