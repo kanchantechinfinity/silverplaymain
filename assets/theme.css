@@ -2394,3 +2394,6 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 .confidence__grid strong { font-family: var(--font-display); font-size: .95rem; font-weight: 600; color: var(--sp-ink-3); line-height: 1.25; }
 .confidence__grid li > span:last-child { font-family: var(--font-body); font-size: .9rem; line-height: 1.35; color: rgba(36,26,16,.65); }
 @media (max-width: 420px) { .confidence { padding: 1rem; } .confidence__grid { gap: .9rem 1rem; } .confidence__grid strong { font-size: .88rem; } }
+.confidence__icon { height: 24px; width: 24px; align-items: center; justify-content: flex-start; }
+.confidence__icon svg { height: 22px; width: 22px; }
+.buybox__chip--sale { background: var(--sp-ink-3); border-color: var(--sp-gold-deep); color: var(--sp-bone); }

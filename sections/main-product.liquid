@@ -66,8 +66,7 @@
           <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
             {%- if chip != blank -%}<span class="buybox__chip">{{ chip }}</span>{%- endif -%}
             {%- if on_sale -%}
-              {%- assign sale_lines = discount | append: '%,Off' | split: ',' -%}
-              {% render 'seal', lines: sale_lines %}
+              <span class="buybox__chip buybox__chip--sale">{{ discount }}% Off</span>
             {%- endif -%}
             {%- unless product.available -%}
               {%- assign sold_lines = 'Sold,Out' | split: ',' -%}
