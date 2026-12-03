@@ -169,6 +169,15 @@
             "newest_first": true
           }
         },
+        "t5": {
+          "type": "tab",
+          "settings": {
+            "label": "Necklaces",
+            "collection": "necklace",
+            "hide_pendants": false,
+            "newest_first": true
+          }
+        },
         "t4": {
           "type": "tab",
           "settings": {
@@ -182,6 +191,7 @@
       "block_order": [
         "t1",
         "t2",
+        "t5",
         "t3",
         "t4"
       ],

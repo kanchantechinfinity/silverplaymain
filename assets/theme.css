@@ -2377,3 +2377,10 @@ html body .header .header__logo img, html body .header--light .header__logo img,
 /* Collection pages: keep the first screen below the hero a flat bone so there is no seam (mobile toolbar included) */
 .template-collection .shop__toolbar { background: transparent; }
 .template-collection .shop { background: transparent; }
+
+/* Fresh edit tabs: 5 pills fit tablets by wrapping, tighter on small screens */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .tabs__inner { flex-wrap: wrap; border-radius: 28px; }
+  .tabs__btn { padding: .65rem 1.1rem; }
+}
+@media (max-width: 639px) { .tabs__btn { min-width: 8.5rem; padding-inline: 1rem; } }
