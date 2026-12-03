@@ -80,7 +80,7 @@
       "type": "faq",
       "blocks": {
         "q1": { "type": "faq", "settings": { "question": "How long does delivery take?", "answer": "Orders are dispatched within 2–3 business days. Delivery typically takes 5–7 business days across India. Prepaid orders ship free." } },
-        "q2": { "type": "faq", "settings": { "question": "What is the return policy?", "answer": "We only replace or refund an item if it arrives damaged, defective, or not matching what you ordered — reported within 7 days of delivery with photos or an unboxing video." } },
+        "q2": { "type": "faq", "settings": { "question": "What is the return policy?", "answer": "We only replace or refund an item if it arrives damaged, defective, or not matching what you ordered — reported within 5 days of delivery with photos or an unboxing video." } },
         "q3": { "type": "faq", "settings": { "question": "How do I care for my silver jewellery?", "answer": "Store in the anti-tarnish pouch provided. Avoid contact with perfume, lotions, and water. Wipe gently with a soft cloth after wearing." } },
         "q4": { "type": "faq", "settings": { "question": "Why is silver called sterling silver?", "answer": "Sterling silver is 92.5% pure silver blended with 7.5% other metals for strength — which is why every piece is stamped '925'." } }
       },
