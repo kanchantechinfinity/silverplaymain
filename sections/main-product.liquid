@@ -15,10 +15,12 @@
 {%- if product.handle == 'diwali-hamper' -%}
   {%- comment -%} The Festive Hamper is sold through the "Choose your hamper" page; send visitors to the right hamper there. {%- endcomment -%}
   {%- capture hp_map -%}{% render 'hamper-search', mode: 'map' %}{%- endcapture -%}
+  {%- assign hp_json = hp_map | strip -%}
+  {%- if hp_json == blank -%}{%- assign hp_json = '{' | append: '}' -%}{%- endif -%}
   <script>
     (function () {
       try {
-        var map = {{ hp_map | strip | default: '{}' }};
+        var map = {{ hp_json }};
         var v = new URLSearchParams(location.search).get('variant');
         var i = v && map[v] !== undefined ? '?h=' + map[v] : '';
         location.replace('/pages/diwali-hamper' + i);
