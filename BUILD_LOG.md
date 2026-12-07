@@ -825,3 +825,9 @@ Awaiting change requests from the user.
 - 46 products written via productUpdate(handle), 0 userErrors (incl. green-aventurine-drop-pendant-on-silver-chain, which had empty SEO).
 - 14 non-product rows added to snippets/seo-overrides.liquid (/collections, /search, necklace, bali-collection, diwali-product, mangalsutra-collection, ratna-virasat, semi-precious-gemstone-earings, 99-9-coin-shagun, christmas-collection, pages/christmas-offer, diwali-hamper, wishlist, 1 blog).
 - Sheet note: /collections/necklace title is 61 chars (limit 60); applied as written.
+
+## 2026-12-07 — Christmas collection popup
+- New sections/christmas-collection-popup.liquid + one include line in layout/theme.liquid.
+- Shows 1 Dec 2026 – 3 Jan 2027 IST, after 6s, once per day; skips cart, checkout-adjacent pages, /collections/christmas-collection, /pages/christmas-offer; waits for other popups (offer/greeting/hamper).
+- Desktop: split card (green copy panel + 3 product tiles). Mobile: centred floating card, CTA docked at bottom.
+- Test anytime: append ?xmaspopup to any URL. Settings (collection, text, delay, frequency) editable in theme editor.
