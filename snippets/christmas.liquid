@@ -107,3 +107,195 @@
 })();
 {%- endif %}
 </script>
+
+{%- comment -%} Christmas collection pop-up (1 Dec 2026 - 3 Jan 2027 IST, once a day; add ?xmaspopup to test). Remove everything from here down to disable. {%- endcomment -%}
+{%- assign xc_start = '2026-12-01 00:00:00 +0530' | date: '%s' | plus: 0 -%}
+{%- assign xc_end = '2027-01-03 23:59:59 +0530' | date: '%s' | plus: 0 -%}
+{%- assign xc_now = 'now' | date: '%s' | plus: 0 -%}
+{%- assign xc_on = true -%}
+{%- if xc_now < xc_start or xc_now > xc_end -%}{%- assign xc_on = false -%}{%- endif -%}
+{%- if request.design_mode -%}{%- assign xc_on = true -%}{%- endif -%}
+{%- if request.page_type == 'cart' or request.page_type == 'password' -%}{%- assign xc_on = false -%}{%- endif -%}
+{%- assign xc_coll = collections['christmas-collection'] -%}
+{%- if xc_coll == blank or xc_coll.products_count == 0 -%}{%- assign xc_on = false -%}{%- endif -%}
+
+{%- if xc_on -%}
+  {%- assign xc_url = xc_coll.url -%}
+  <div class="xcp" data-xcp data-delay="6" data-freq="day" data-design="{{ request.design_mode }}" data-skip="{{ xc_url }}|/pages/christmas-offer" hidden aria-hidden="true">
+    <div class="xcp__scrim" data-xcp-close></div>
+    <div class="xcp__card" role="dialog" aria-modal="true" aria-labelledby="xcp-title">
+      <button type="button" class="xcp__x" data-xcp-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+      <span class="xcp__grab" aria-hidden="true"></span>
+
+      <div class="xcp__copy">
+        <img class="xcp__tree" src="{{ 'xm-tree.svg' | asset_url }}" alt="" width="46" height="67">
+        <p class="xcp__eyebrow">The Christmas Collection</p>
+        <h2 class="xcp__title" id="xcp-title">Silver, Wrapped For Christmas</h2>
+        <p class="xcp__text">Necklaces and pendants in BIS hallmarked 925 silver, with gemstones for luck, love and protection.</p>
+        <ul class="xcp__chips">
+          <li><b>10% off</b> select pieces</li>
+          <li><b>Free shipping</b> on prepaid</li>
+        </ul>
+        <a href="{{ xc_url }}" class="xcp__cta">Shop The Collection <span aria-hidden="true">&rarr;</span></a>
+        <button type="button" class="xcp__later" data-xcp-close>Maybe later</button>
+        <p class="xcp__fine">Offer ends 3 January &middot; Applied automatically at checkout</p>
+      </div>
+
+      <div class="xcp__shelf">
+        {%- for p in xc_coll.products limit: 3 -%}
+          <a class="xcp__tile" href="{{ p.url }}">
+            {%- if p.featured_media != blank -%}
+              <img src="{{ p.featured_media | image_url: width: 520, height: 520, crop: 'center' }}" srcset="{{ p.featured_media | image_url: width: 360, height: 360, crop: 'center' }} 360w, {{ p.featured_media | image_url: width: 640, height: 640, crop: 'center' }} 640w" sizes="(min-width: 768px) 300px, 34vw" alt="{{ p.featured_media.alt | default: p.title | escape }}" loading="lazy" width="520" height="520">
+            {%- endif -%}
+            <span class="xcp__name">{{ p.title | truncate: 30 }}</span>
+          </a>
+        {%- endfor -%}
+        <span class="xcp__count">{{ xc_coll.products_count }} pieces</span>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .xcp { position: fixed; inset: 0; z-index: 650; display: grid; place-items: center; padding: 1rem; }
+    .xcp[hidden] { display: none; }
+    .xcp__scrim { position: absolute; inset: 0; background: rgba(7,24,16,.74); backdrop-filter: blur(3px); animation: xcp-fade .4s ease both; }
+    .xcp__card { position: relative; width: min(56rem, 100%); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      border-radius: 1.5rem; background: #f6efe0; border: 1.5px solid #e6c477;
+      box-shadow: 0 0 0 5px rgba(12,42,28,.96), 0 0 0 6px rgba(230,196,119,.9), 0 40px 90px -20px rgba(0,0,0,.75);
+      animation: xcp-in .55s cubic-bezier(.2,.8,.2,1) both; }
+    .xcp__card::before, .xcp__card::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; z-index: 2; pointer-events: none; background: repeating-linear-gradient(45deg, #8c1d26 0 12px, #f6efe0 12px 24px); }
+    .xcp__card::before { top: 0; } .xcp__card::after { bottom: 0; }
+    .xcp__x { position: absolute; top: .9rem; right: .9rem; z-index: 4; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid #c9a35c; background: #f6ecd2; color: #2a0f0b; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.28); transition: transform .2s ease, background .2s ease; }
+    .xcp__x:hover { transform: scale(1.08); background: #fff8e4; }
+    .xcp__x:focus-visible, .xcp__cta:focus-visible, .xcp__later:focus-visible, .xcp__tile:focus-visible { outline: 3px solid #e6c477; outline-offset: 3px; }
+    .xcp__grab { display: none; }
+
+    .xcp__copy { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 3rem 2.6rem 2.6rem; color: #f6efe0; text-align: left;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(255,255,255,.85) 0 1.3px, transparent 2px),
+        radial-gradient(circle at 78% 10%, rgba(255,255,255,.7) 0 1.6px, transparent 2.4px),
+        radial-gradient(circle at 34% 62%, rgba(255,255,255,.55) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 90% 72%, rgba(255,255,255,.8) 0 1.4px, transparent 2.2px),
+        radial-gradient(circle at 58% 90%, rgba(255,255,255,.5) 0 1.2px, transparent 2px),
+        radial-gradient(ellipse at 15% 0%, rgba(230,196,119,.22), transparent 60%),
+        linear-gradient(180deg, #14402c 0%, #0b2819 100%); }
+    .xcp__tree { display: block; width: 46px; height: auto; margin: 0 0 .7rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+    .xcp__eyebrow { margin: 0; font-family: var(--font-display); font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: #e6c477; }
+    .xcp__title { margin: .55rem 0 .8rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 3.1vw, 2.6rem); line-height: 1.08; letter-spacing: .01em; text-transform: none;
+      background: linear-gradient(180deg, #fff3c4 0%, #e6c477 52%, #c19238 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .xcp__text { margin: 0 0 1.2rem; max-width: 26rem; font-family: var(--font-body); font-size: 1.12rem; line-height: 1.5; color: rgba(246,239,224,.9); }
+    .xcp__chips { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .xcp__chips li { padding: .42rem .85rem; border-radius: 999px; border: 1px solid rgba(230,196,119,.55); background: rgba(230,196,119,.1); font-family: var(--font-body); font-size: .98rem; color: #f6efe0; }
+    .xcp__chips b { font-family: var(--font-display); font-weight: 700; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: #e6c477; margin-right: .2rem; }
+    .xcp__cta { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; align-self: flex-start; padding: 1rem 1.9rem; border-radius: 999px; background: #8c1d26; color: #fff; text-decoration: none; font-family: var(--font-display); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(230,196,119,.85), 0 12px 24px -10px rgba(140,29,38,.85); transition: transform .2s ease, background .2s ease; }
+    .xcp__cta:hover { background: #a3252f; transform: translateY(-1px); }
+    .xcp__later { align-self: flex-start; margin-top: .7rem; padding: .35rem 0; background: none; border: 0; cursor: pointer; font-family: var(--font-display); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(246,239,224,.7); text-decoration: underline; text-underline-offset: 3px; }
+    .xcp__later:hover { color: #fff; }
+    .xcp__fine { margin: 1rem 0 0; font-family: var(--font-body); font-size: .92rem; color: rgba(246,239,224,.6); }
+
+    .xcp__shelf { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .7rem; padding: 2.1rem 1.5rem 2.1rem 1.5rem; background: linear-gradient(180deg, #f8f1e2, #efe4cb); }
+    .xcp__tile { position: relative; display: block; overflow: hidden; border-radius: 1rem; border: 1px solid #d8b466; background: #e9dcc0; min-height: 9rem; text-decoration: none; line-height: 0; box-shadow: 0 10px 22px -14px rgba(36,26,16,.55); }
+    .xcp__tile:first-of-type { grid-row: 1 / span 2; }
+    .xcp__tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .xcp__tile:hover img { transform: scale(1.05); }
+    .xcp__name { position: absolute; left: .55rem; right: .55rem; bottom: .55rem; padding: .4rem .65rem; border-radius: .7rem; background: rgba(11,40,25,.86); color: #f6efe0; font-family: var(--font-display); font-size: .6rem; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; text-align: center; backdrop-filter: blur(2px); }
+    .xcp__count { position: absolute; top: .9rem; left: 50%; transform: translateX(-50%); z-index: 3; padding: .28rem .8rem; border-radius: 999px; background: #8c1d26; color: #fff; font-family: var(--font-display); font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(230,196,119,.85); white-space: nowrap; }
+
+    .xcp__dock { display: none; }
+    @media (max-width: 767px) {
+      .xcp { place-items: center; padding: 1rem; }
+      .xcp__card { display: flex; flex-direction: column; width: min(24rem, 100%); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; border-radius: 1.4rem; }
+      .xcp__grab { display: none; }
+      .xcp__x { top: 1.15rem; right: .7rem; width: 2.1rem; height: 2.1rem; box-shadow: none; }
+      .xcp__copy { flex: none; padding: 2.9rem 1.3rem 1.2rem; align-items: center; text-align: center; }
+      .xcp__tree { width: 34px; margin: 0 0 .35rem; }
+      .xcp__eyebrow { font-size: .58rem; letter-spacing: .24em; }
+      .xcp__title { font-size: clamp(1.5rem, 7.4vw, 1.85rem); margin: .4rem 0 .5rem; }
+      .xcp__text { font-size: 1rem; line-height: 1.4; margin: 0 0 .8rem; }
+      .xcp__chips { margin-bottom: 0; gap: .4rem; justify-content: center; }
+      .xcp__chips li { font-size: .84rem; padding: .3rem .65rem; white-space: nowrap; }
+      .xcp__chips b { font-size: .58rem; letter-spacing: .06em; margin-right: .1rem; }
+      .xcp__copy > .xcp__cta, .xcp__copy > .xcp__later, .xcp__copy > .xcp__fine { display: none; }
+      .xcp__shelf { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: none; gap: .5rem; padding: 1rem 1rem .3rem; background: #f6efe0; }
+      .xcp__tile, .xcp__tile:first-of-type { grid-row: auto; min-height: 0; aspect-ratio: 1 / 1.15; border-radius: .8rem; }
+      .xcp__name, .xcp__count { display: none; }
+      .xcp__dock { flex: none; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .7rem 1rem 1.5rem; background: #f6efe0; }
+      .xcp__dock .xcp__cta { display: flex; align-self: stretch; padding: .9rem 1rem; font-size: .74rem; }
+      .xcp__dock .xcp__later { display: block; align-self: center; margin: .3rem 0 0; color: #6b5a44; }
+      .xcp__dock .xcp__fine { display: block; margin: .1rem 0 0; font-size: .82rem; color: #6b5a44; text-align: center; }
+    }
+    @media (max-width: 767px) and (max-height: 700px) {
+      .xcp__tree, .xcp__text { display: none; }
+      .xcp__copy { padding-top: 2.6rem; padding-bottom: 1rem; }
+      .xcp__dock .xcp__fine { display: none; }
+      .xcp__dock { padding-bottom: 1.2rem; }
+    }
+    @media (max-width: 767px) and (max-height: 560px) {
+      .xcp__chips { display: none; }
+      .xcp__tile, .xcp__tile:first-of-type { aspect-ratio: 1 / 1; }
+    }
+    @media (min-width: 768px) and (max-height: 700px) {
+      .xcp__copy { padding: 2.2rem 2.2rem 2rem; }
+      .xcp__tree { display: none; }
+      .xcp__title { font-size: 2.1rem; }
+      .xcp__chips { margin-bottom: 1.1rem; }
+    }
+    @keyframes xcp-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes xcp-in { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes xcp-up { from { transform: translateY(100%); } to { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .xcp__scrim, .xcp__card { animation: none; } .xcp__tile img { transition: none; } }
+  </style>
+
+  <script>
+    {% raw %}
+    (function () {
+      var root = document.querySelector('[data-xcp]');
+      if (!root || root.dataset.ready) return;
+      root.dataset.ready = '1';
+      var KEY = 'sp_xmas_collection_popup_v1', freq = root.getAttribute('data-freq') || 'day';
+      var design = root.getAttribute('data-design') === 'true';
+      var force = location.search.indexOf('xmaspopup') > -1;
+      var delay = Math.max(0, Number(root.getAttribute('data-delay')) || 0) * 1000;
+      var skip = (root.getAttribute('data-skip') || '').split('|');
+      var path = location.pathname.replace(/\/$/, '');
+      for (var i = 0; i < skip.length; i++) { if (skip[i] && path === skip[i].replace(/\/$/, '') && !design && !force) return; }
+      // mobile: move the CTA into a sticky dock under the product strip
+      var copy = root.querySelector('.xcp__copy'), card = root.querySelector('.xcp__card');
+      var dock = document.createElement('div'); dock.className = 'xcp__dock';
+      ['.xcp__cta', '.xcp__later', '.xcp__fine'].forEach(function (s) { var n = copy.querySelector(s); if (n) dock.appendChild(n.cloneNode(true)); });
+      card.appendChild(dock);
+      function seen() {
+        if (design || force || freq === 'always') return false;
+        try {
+          var v = freq === 'session' ? sessionStorage.getItem(KEY) : localStorage.getItem(KEY);
+          if (!v) return false;
+          return freq === 'session' ? true : (Date.now() - Number(v) < 86400000);
+        } catch (e) { return false; }
+      }
+      function mark() { try { if (freq === 'session') sessionStorage.setItem(KEY, '1'); else localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+      var prevFocus = null;
+      function busy() { return !!document.querySelector('.opop:not([hidden]), .xm-pop.is-open, [data-hamper]:not([hidden])'); }
+      function open() {
+        prevFocus = document.activeElement;
+        root.hidden = false; root.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+        var x = root.querySelector('.xcp__x'); if (x) x.focus({ preventScroll: true });
+        mark();
+      }
+      function close() {
+        root.hidden = true; root.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+        if (prevFocus && prevFocus.focus) { try { prevFocus.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      root.addEventListener('click', function (e) { if (e.target.closest('[data-xcp-close]')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.hidden) close(); });
+      if (seen()) return;
+      var tries = 0;
+      function wait() {
+        if (busy() && tries++ < 20) return setTimeout(wait, 2000);
+        if (busy()) return;
+        open();
+      }
+      setTimeout(wait, delay);
+    })();
+    {% endraw %}
+  </script>
+{%- endif -%}
