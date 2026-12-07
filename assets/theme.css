@@ -1513,8 +1513,8 @@ input, textarea, select { font: inherit; color: inherit; }
 @media (min-width: 768px) { .boxcontents { gap: 2rem; } }
 .boxcontents > div { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; width: 11rem; }
 .boxcontents__icon { display: grid; place-items: center; height: 3.5rem; width: 3.5rem; border-radius: 999px; border: 1px solid rgba(201,163,92,.4); background: var(--sp-ink-2); color: var(--sp-gold-mid); }
-.boxcontents__t { font-family: var(--font-display); font-size: 0.905rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sp-bone); }
-.boxcontents__c { font-family: var(--font-body); font-size: 0.905rem; line-height: 1.35; color: rgba(242,232,208,.6); }
+.boxcontents__t { font-family: var(--font-display); font-size: 0.905rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sp-bone);  text-shadow: 0 1px 6px rgba(20,12,6,.9); }
+.boxcontents__c { font-family: var(--font-body); font-size: 0.905rem; line-height: 1.35; color: #f2e8d0; text-shadow: 0 1px 6px rgba(20,12,6,.9); }
 
 .paired {
   position: relative; margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center;

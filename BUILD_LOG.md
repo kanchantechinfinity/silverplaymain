@@ -814,3 +814,8 @@ Awaiting change requests from the user.
 - Source: Silver Play SEO Worksheet, tab gid 1046442069 ("Merchant center product URL"): 102 products, new title + description.
 - Applied via productUpdate(handle) seo fields; 102/102, 0 userErrors. Overwrites round-1 values for those handles.
 - Theme: bali-earring collection title in snippets/seo-overrides.liquid aligned to sheet.
+
+## 2026-12-07 — PDP "What's Inside The Box" legibility
+- theme.css: .boxcontents__c now solid bone (#f2e8d0) instead of 60% alpha; text-shadow on title + copy.
+- product-box-contents.liquid: photo wash 0.8 -> 0.9. Nothing else touched.
+- Note: ~38 active products have no SEO title/description (not in sheet), e.g. green-aventurine-drop-pendant-on-silver-chain.
