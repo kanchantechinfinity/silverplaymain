@@ -803,3 +803,14 @@ Awaiting change requests from the user.
 - Claim window 24h/48h -> 7 days across theme text + schema (merchantReturnDays 7). Shopify Refund policy + /pages/returns must be edited by hand (no write_legal_policies scope).
 - Necklaces (type Necklace/Back Necklace) set to qty 1, tracking on.
 - Root cause of stuck sections/main-product.liquid sync: Liquid syntax error (`default: '{}'` inside {{ }}) — fixed in 3e8c076.
+
+## 2026-12-04 — SEO meta from "Silver Play SEO Worksheet" (tab: All Pages Meta)
+- Source: Google Drive file 1-2Fnb7FMehhvdEj1s7wIrpnMm-MP54tN. 357 rows; 223 products, 87 collections, 34 pages, 12 blogs, home.
+- Collections/pages/blogs/home were already in `snippets/seo-overrides.liquid` (theme wins on-page). Only `/collections/bali-earring` title differed ("Buy " prefix) — edited locally, not yet pushed.
+- Products: 223 SEO titles+descriptions written via `productUpdate(identifier:{handle}, product:{seo})`, 0 userErrors. Verified live on one PDP.
+- Claim window changed 7 -> 5 days (pushed 8a1ccd2). Store-data (Refund policy, /pages/returns, /pages/faqs) still manual.
+
+## 2026-12-07 — SEO meta round 2 (Merchant center product tab)
+- Source: Silver Play SEO Worksheet, tab gid 1046442069 ("Merchant center product URL"): 102 products, new title + description.
+- Applied via productUpdate(handle) seo fields; 102/102, 0 userErrors. Overwrites round-1 values for those handles.
+- Theme: bali-earring collection title in snippets/seo-overrides.liquid aligned to sheet.
