@@ -819,3 +819,9 @@ Awaiting change requests from the user.
 - theme.css: .boxcontents__c now solid bone (#f2e8d0) instead of 60% alpha; text-shadow on title + copy.
 - product-box-contents.liquid: photo wash 0.8 -> 0.9. Nothing else touched.
 - Note: ~38 active products have no SEO title/description (not in sheet), e.g. green-aventurine-drop-pendant-on-silver-chain.
+
+## 2026-12-07 — SEO meta round 3 (Sheet128, gid 1046442069)
+- Tab is "Sheet128": 60 rows = 46 products + 14 collection/page/blog URLs. (Earlier I wrongly applied the "Merchant center product URL" tab's 102 products for this request; those values were already in the theme's /products/ overrides, so they match what the theme shows.)
+- 46 products written via productUpdate(handle), 0 userErrors (incl. green-aventurine-drop-pendant-on-silver-chain, which had empty SEO).
+- 14 non-product rows added to snippets/seo-overrides.liquid (/collections, /search, necklace, bali-collection, diwali-product, mangalsutra-collection, ratna-virasat, semi-precious-gemstone-earings, 99-9-coin-shagun, christmas-collection, pages/christmas-offer, diwali-hamper, wishlist, 1 blog).
+- Sheet note: /collections/necklace title is 61 chars (limit 60); applied as written.
