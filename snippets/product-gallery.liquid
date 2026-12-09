@@ -4,7 +4,7 @@
     <div class="gallery__stage" data-gallery-stage>
       {%- if product.media.size > 0 -%}
         {%- for media in product.media -%}
-          <div class="gallery__slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide data-media-id="{{ media.id }}">
+          <div class="gallery__slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide data-media-id="{{ media.id }}" data-zoom-src="{{ media.preview_image | image_url: width: 2000 }}">
             <img src="{{ media.preview_image | image_url: width: 1200 }}"
                  srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1200 }} 1200w"
                  sizes="(max-width: 640px) 100vw, 44vw"
@@ -36,3 +36,50 @@
     </div>
   {%- endif -%}
 </div>
+
+{%- comment -%} Amazon-style hover zoom (desktop mouse only): lens on the image + magnified pane beside it. Touch keeps Click to Zoom. {%- endcomment -%}
+<style>
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    [data-gallery-zoomable] .gallery__3d { display: none; }
+    [data-gallery-zoomable] .gallery__stage { cursor: crosshair; }
+  }
+  .sp-zlens { position: absolute; z-index: 4; pointer-events: none; display: none; background: rgba(230,196,119,.22); border: 1px solid rgba(160,120,40,.55); }
+  .sp-zpane { position: fixed; z-index: 60; display: none; overflow: hidden; pointer-events: none; background: #fff; border: 1px solid rgba(0,0,0,.12); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  .sp-zpane img { position: absolute; top: 0; left: 0; max-width: none; object-fit: cover; will-change: transform; }
+</style>
+<script>
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches) return;
+  var root = document.currentScript && document.currentScript.previousElementSibling;
+  var gallery = document.querySelectorAll('[data-gallery]');
+  gallery = gallery[gallery.length - 1];
+  if (!gallery || gallery.hasAttribute('data-gallery-zoomable') || gallery.closest('[data-quickview], [data-modal]')) return;
+  var stage = gallery.querySelector('[data-gallery-stage]');
+  if (!stage) return;
+  gallery.setAttribute('data-gallery-zoomable', '');
+  var Z = 2.5, lens = document.createElement('div'), pane = document.createElement('div'), pimg = document.createElement('img');
+  lens.className = 'sp-zlens'; pane.className = 'sp-zpane'; pane.appendChild(pimg);
+  stage.appendChild(lens); document.body.appendChild(pane);
+  var cur = '';
+  function active() { return stage.querySelector('.gallery__slide.is-active'); }
+  function hide() { lens.style.display = 'none'; pane.style.display = 'none'; }
+  function move(e) {
+    var slide = active(); if (!slide) return;
+    var src = slide.getAttribute('data-zoom-src'); if (!src) return;
+    var r = stage.getBoundingClientRect();
+    var pr = r.right + 16, pw = Math.min(r.width, window.innerWidth - pr - 16);
+    if (pw < 280) { hide(); return; }
+    if (src !== cur) { cur = src; pimg.src = src; }
+    var lw = r.width / Z, lh = r.height / Z;
+    var x = Math.max(0, Math.min(r.width - lw, e.clientX - r.left - lw / 2));
+    var y = Math.max(0, Math.min(r.height - lh, e.clientY - r.top - lh / 2));
+    lens.style.cssText = 'display:block;width:' + lw + 'px;height:' + lh + 'px;left:' + x + 'px;top:' + y + 'px';
+    pane.style.cssText = 'display:block;left:' + pr + 'px;top:' + r.top + 'px;width:' + pw + 'px;height:' + r.height + 'px';
+    pimg.style.width = r.width * Z + 'px'; pimg.style.height = r.height * Z + 'px';
+    pimg.style.transform = 'translate(' + (-x * Z) + 'px,' + (-y * Z) + 'px)';
+  }
+  stage.addEventListener('mousemove', move);
+  stage.addEventListener('mouseleave', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
