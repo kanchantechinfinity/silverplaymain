@@ -25,7 +25,13 @@
     </button>
 
     <a href="{{ routes.root_url }}" class="header__logo">
-      {%- if settings.logo != blank -%}
+      {%- assign sp_now = 'now' | date: '%s' | plus: 0 -%}
+      {%- if sp_now >= 1796063400 and sp_now <= 1799000999 -%}
+        {%- comment -%} Christmas logo: 1 Dec 2026 to 3 Jan 2027 (IST). Reverts to the normal logo automatically. {%- endcomment -%}
+        <img class="header__logo-xmas" src="https://cdn.shopify.com/s/files/1/0702/4456/5101/files/sp-christmas-logo.png?v=1796879455" alt="{{ shop.name | escape }}"
+             width="600" height="600" style="--logo-h:{{ settings.logo_height }}px">
+        <style>.header .header__logo img.header__logo-xmas{filter:none !important;background:#fff;border-radius:50%;padding:2px;box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.25);aspect-ratio:1;flex:none;max-width:none;width:auto !important}</style>
+      {%- elsif settings.logo != blank -%}
         <img src="{{ settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}"
              width="{{ settings.logo.width }}" height="{{ settings.logo.height }}"
              style="--logo-h:{{ settings.logo_height }}px">
