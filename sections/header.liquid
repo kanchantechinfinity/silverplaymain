@@ -6,7 +6,10 @@
 
 <header class="header{% if request.page_type == 'collection' or request.page_type == 'list-collections' %} header--light{% endif %}{% if request.page_type == 'index' %} header--light-mobile{% endif %}" data-header role="banner">
   {%- if section.settings.haiku != blank -%}
-    {%- assign hz_parts = section.settings.haiku | split: ' / ' -%}
+    {%- assign hz_text = section.settings.haiku -%}
+    {%- assign hz_now = 'now' | date: '%s' | plus: 0 -%}
+    {%- if hz_now >= 1796063400 and hz_now <= 1799000999 -%}{%- assign hz_text = 'Christmas Special: 10% OFF ✨ / ' | append: hz_text -%}{%- endif -%}
+    {%- assign hz_parts = hz_text | split: ' / ' -%}
     {%- capture hz_group -%}
       <div class="hz-group">
         {%- for part in hz_parts -%}
@@ -15,7 +18,7 @@
         {%- endfor -%}
       </div>
     {%- endcapture -%}
-    <div class="header__haiku" data-header-haiku role="note" aria-label="{{ section.settings.haiku | escape }}">
+    <div class="header__haiku" data-header-haiku role="note" aria-label="{{ hz_text | escape }}">
       <div class="hz-track" aria-hidden="true">{% for i in (1..6) %}{{ hz_group }}{% endfor %}</div>
     </div>
   {%- endif -%}
