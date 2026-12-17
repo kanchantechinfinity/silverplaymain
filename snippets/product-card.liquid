@@ -38,6 +38,12 @@
       {%- if on_sale -%}<span class="card__was">{{ disp_was | money }}</span>{%- endif -%}
       <span>{{ disp_price | money }}</span>
     </p>
+    {%- if offer_pill and on_sale and product.available -%}
+      <div class="card__offer" role="status" aria-label="Christmas offer, 10% off. Get it for {{ disp_price | money_without_currency }} rupees with offers">
+        <p class="card__offer-a" aria-hidden="true"><b>Christmas Special</b> <span>10% off</span></p>
+        <p class="card__offer-b" aria-hidden="true"><i>%</i><span>Get it for <b>{{ disp_price | money }}</b> with offers</span></p>
+      </div>
+    {%- endif -%}
     <div class="jdgm-widget jdgm-preview-badge card__jm" data-id="{{ product.id }}"></div>
     <span class="card__buy{% unless product.available %} card__buy--soldout{% endunless %}">
       {%- if product.available -%}{{ settings.card_cta_label | default: 'Buy Now' }}{%- else -%}Sold Out{%- endif -%}

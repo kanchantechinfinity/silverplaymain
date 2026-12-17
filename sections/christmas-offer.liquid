@@ -57,6 +57,17 @@
 .xo-sec__head h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); color: #143a29; }
 .xo-sec__head h2::after { content: "\2744"; display: block; margin-top: .4rem; font-size: 1rem; color: #b3262f; letter-spacing: .5em; }
 .xo-badge { display: inline-block; margin-top: .6rem; padding: .3rem .8rem; border-radius: 99px; background: #8c1d26; color: #fff; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; }
+.xo-sec .card__offer { position: relative; isolation: isolate; display: grid; width: fit-content; max-width: 100%; overflow: hidden; margin: .1rem 0 .6rem; }
+.xo-sec .card__offer p { grid-area: 1 / 1; margin: 0; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; }
+.xo-sec .card__offer-a { font-size: .78rem; color: #6b5a3a; padding: .3rem 0; animation: xo-offer-out 5.6s ease infinite; }
+.xo-sec .card__offer-a b { color: #1f6b45; margin-right: .35rem; }
+.xo-sec .card__offer-b { gap: .4rem; padding: .28rem .75rem .28rem .3rem; border: 1px solid transparent; border-radius: 99px; background: linear-gradient(90deg, #fbf0d9 0%, #fff 100%); font-size: .74rem; color: #7a6a51; opacity: 0; transform: translateY(calc(100% + 4px)); animation: xo-offer-in 5.6s ease infinite; }
+.xo-sec .card__offer-b i { display: grid; place-items: center; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #8c1d26; color: #fff; font-style: normal; font-size: .6rem; font-weight: 700; }
+.xo-sec .card__offer-b b { color: #33291a; font-weight: 700; }
+@keyframes xo-offer-out { 0%, 32% { transform: translateY(0); } 42%, 74% { transform: translateY(-100%); } 75% { transform: translateY(100%); } 84%, 100% { transform: translateY(0); } }
+@keyframes xo-offer-in { 0%, 32% { opacity: 0; border-color: transparent; box-shadow: none; transform: translateY(calc(100% + 4px)); } 42%, 74% { opacity: 1; border-color: #e9d6ae; box-shadow: 0 1px 1px rgba(150,115,50,.12); transform: translateY(0); } 84%, 100% { opacity: 0; border-color: transparent; box-shadow: none; transform: translateY(calc(-100% - 4px)); } }
+@media (prefers-reduced-motion: reduce) { .xo-sec .card__offer-a { display: none; } .xo-sec .card__offer-b { animation: none; opacity: 1; transform: none; border-color: #e9d6ae; } }
+@media (max-width: 640px) { .xo-sec .card__offer-a { font-size: .68rem; } .xo-sec .card__offer-b { font-size: .64rem; gap: .3rem; padding: .22rem .55rem .22rem .25rem; } .xo-sec .card__offer-b i { width: 1rem; height: 1rem; font-size: .55rem; } }
 </style>
 
 <section class="xo-hero on-dark" data-page-hero>
@@ -116,7 +127,7 @@
     </div>
     <div class="grid-products grid-products--3 mt-8">
       {%- for product in neck.products limit: 12 -%}
-        {% render 'product-card', product: product, sizes: '(max-width: 640px) 50vw, 33vw' %}
+        {% render 'product-card', product: product, sizes: '(max-width: 640px) 50vw, 33vw', offer_pill: true %}
       {%- endfor -%}
     </div>
     <div class="text-center mt-8"><a href="{{ neck.url }}" class="btn btn--ink">View all necklaces <span class="btn__arrow">&rarr;</span></a></div>
@@ -134,7 +145,7 @@
     </div>
     <div class="grid-products grid-products--3 mt-8">
       {%- for product in earr.products limit: section.settings.earring_count -%}
-        {% render 'product-card', product: product, sizes: '(max-width: 640px) 50vw, 33vw' %}
+        {% render 'product-card', product: product, sizes: '(max-width: 640px) 50vw, 33vw', offer_pill: true %}
       {%- endfor -%}
     </div>
     <div class="text-center mt-8"><a href="{{ earr.url }}" class="btn btn--ink">View all earrings <span class="btn__arrow">&rarr;</span></a></div>
