@@ -62,7 +62,19 @@
           if front == blank and front_asset == blank
             assign front = col.products.first.featured_media.preview_image
           endif
-          assign back = col.products.first.featured_media.preview_image
+          assign back_p = block.settings.back_product
+          if back_p == blank
+            for cp in col.products
+              if cp.available
+                assign back_p = cp
+                break
+              endif
+            endfor
+          endif
+          if back_p == blank
+            assign back_p = col.products.first
+          endif
+          assign back = back_p.featured_media.preview_image
           assign deva = block.settings.devanagari | default: col.metafields.custom.deva_title.value
         -%}
         <div class="collage__slot" {{ block.shopify_attributes }}>
@@ -136,6 +148,7 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "product", "id": "back_product", "label": "Back-of-card product", "info": "Optional. Blank = the collection's first in-stock product." },
         { "type": "text", "id": "devanagari", "label": "Devanagari name",
           "info": "Leave blank to use the collection's custom.deva_title metafield." },
         { "type": "image_picker", "id": "image", "label": "Front image override",
