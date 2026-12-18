@@ -448,6 +448,7 @@ input, textarea, select { font: inherit; color: inherit; }
   font-family: var(--font-body); font-size: 1.025rem; color: rgba(36,26,16,.7); transition: color .2s;
 }
 .meganav__groups a:hover { color: var(--sp-ink); }
+.meganav__groups li { break-inside: avoid; }
 .meganav__promo { position: relative; overflow: hidden; background: var(--sp-ink); min-height: 220px; }
 .meganav__promo video, .meganav__promo img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
 .meganav__promo-scrim { position: absolute; inset: 0; background: linear-gradient(to top, var(--sp-ink), rgba(36,26,16,.25) 55%, rgba(36,26,16,.1)); }

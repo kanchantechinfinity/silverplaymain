@@ -74,9 +74,10 @@
                 assign group_links = linklists[block.settings.menu].links
                 assign heading_key = block.settings.heading | strip | downcase
               -%}
-              <div {{ block.shopify_attributes }}>
+              {%- unless heading_key == 'pendants' -%}
+              <div {{ block.shopify_attributes }}{% if heading_key == 'earrings' %} style="grid-column:span 2"{% endif %}>
                 <p class="eyebrow" style="margin-bottom:.625rem">{{ block.settings.heading }}</p>
-                <ul>
+                <ul{% if heading_key == 'earrings' %} style="columns:2;column-gap:2rem"{% endif %}>
                   {%- if group_links.size > 0 -%}
                     {%- for l in group_links -%}
                       <li><a href="{{ l.url }}">{{ l.title }}</a></li>
@@ -107,6 +108,7 @@
                   {%- endif -%}
                 </ul>
               </div>
+              {%- endunless -%}
             {%- endif -%}
           {%- endfor -%}
         </div>
