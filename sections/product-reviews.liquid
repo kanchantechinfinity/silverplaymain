@@ -4,9 +4,34 @@
 {%- endcomment -%}
 <section id="reviews" style="scroll-margin-top:7rem;border-top:1px solid var(--sp-line);background:var(--sp-bone);padding-block:5rem">
   <div class="wrap">
+    {%- liquid
+      assign reel_urls = section.settings.reel_1 | append: '||' | append: section.settings.reel_2
+      assign reels = reel_urls | split: '||'
+    -%}
+    <style>
+      .rv3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+      .rv3__reel { position: relative; border: 1px solid rgba(201,163,92,.55); border-radius: 1.25rem; overflow: hidden; background: #fff; box-shadow: 0 14px 30px -22px rgba(36,26,16,.6); aspect-ratio: 9 / 16; max-height: 640px; }
+      .rv3__reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+      .rv3__rev { min-width: 0; }
+      .rv3__rev > .mt-8 { margin-top: 0; }
+      @media (max-width: 899px) { .rv3 { grid-template-columns: 1fr; max-width: 28rem; margin-inline: auto; } .rv3__reel { max-height: none; } }
+    </style>
+    <div class="rv3 mt-8">
+      {%- for reel in reels -%}
+        {%- assign reel_id = reel | strip | split: '/reel/' | last | split: '/' | first -%}
+        {%- if reel_id != blank and reel contains '/reel/' -%}
+          <div class="rv3__reel">
+            <iframe src="https://www.instagram.com/reel/{{ reel_id }}/embed/" title="Customer reel {{ forloop.index }}" loading="lazy" allowfullscreen scrolling="no" allow="encrypted-media; autoplay; fullscreen"></iframe>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="rv3__rev">
     {%- comment -%} Judge.me: written reviews, photo reviews, review form and its own empty state. {%- endcomment -%}
     <div class="mt-8">
 <!-- Start of Judge.me code -->{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}<!-- End of Judge.me code -->
+    </div>
+
+      </div>
     </div>
 
     {%- comment -%}App blocks let a review app inject its own review list here.{%- endcomment -%}
@@ -34,7 +59,10 @@
 {
   "name": "Ratings summary",
   "tag": "section",
-  "settings": [],
+  "settings": [
+    { "type": "text", "id": "reel_1", "label": "Instagram reel 1 URL", "default": "https://www.instagram.com/reel/Dcgc27kiCgE/" },
+    { "type": "text", "id": "reel_2", "label": "Instagram reel 2 URL", "default": "https://www.instagram.com/reel/Dd3QizgC1ng/" }
+  ],
   "blocks": [{ "type": "@app" }]
 }
 {% endschema %}
