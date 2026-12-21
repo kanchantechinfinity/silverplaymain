@@ -11,9 +11,9 @@
     <style>
       .rv3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; align-items: stretch; max-width: 72rem; margin-inline: auto; }
       .rv3__reel { display: flex; flex-direction: column; width: 100%; border: 1px solid rgba(201,163,92,.55); border-radius: 1.25rem; overflow: hidden; background: #fff; box-shadow: 0 18px 34px -24px rgba(36,26,16,.65); }
-      /* Only the video is shown: the embed's profile header (~60px) is pushed out of view and the footer is cropped away. */
-      .rv3__media { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #000; }
-      .rv3__media iframe { position: absolute; left: 0; top: -60px; width: 100%; height: calc(100% + 520px); border: 0; background: #000; }
+      /* Only the video is shown: the embed is widened so the 9:16 video fills the card edge to edge, the ~60px profile header is pushed out of view and the footer is cropped away. */
+      .rv3__media { position: relative; width: 100%; aspect-ratio: 9 / 15.6; overflow: hidden; background: #000; }
+      .rv3__media iframe { position: absolute; left: -21.1%; top: -61px; width: 142.2%; height: calc(100% + 620px); border: 0; background: #000; }
       .rv3__likes { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .7rem 1rem; font-family: var(--font-body); font-size: .95rem; color: var(--sp-ink, #241a10); background: linear-gradient(160deg, rgba(248,240,218,.95), rgba(232,216,179,.6)); border-top: 1px solid rgba(201,163,92,.45); }
       .rv3__likes svg { width: 1.05rem; height: 1.05rem; fill: #b3262f; }
       .rv3__rev { min-width: 0; width: 100%; display: flex; }
