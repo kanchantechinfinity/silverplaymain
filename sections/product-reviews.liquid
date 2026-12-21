@@ -9,19 +9,33 @@
       assign reels = reel_urls | split: '||'
     -%}
     <style>
-      .rv3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; align-items: center; max-width: 72rem; margin-inline: auto; }
-      .rv3__reel { position: relative; width: 100%; aspect-ratio: 9 / 18; border: 1px solid rgba(201,163,92,.55); border-radius: 1.25rem; overflow: hidden; background: #fff; box-shadow: 0 18px 34px -24px rgba(36,26,16,.65); }
-      .rv3__reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
-      .rv3__rev { min-width: 0; width: 100%; }
-      .rv3__rev > .mt-8 { margin-top: 0; }
+      .rv3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; align-items: stretch; max-width: 72rem; margin-inline: auto; }
+      .rv3__reel { display: flex; flex-direction: column; width: 100%; border: 1px solid rgba(201,163,92,.55); border-radius: 1.25rem; overflow: hidden; background: #fff; box-shadow: 0 18px 34px -24px rgba(36,26,16,.65); }
+      /* Only the video is shown: the embed's profile header (~60px) is pushed out of view and the footer is cropped away. */
+      .rv3__media { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #000; }
+      .rv3__media iframe { position: absolute; left: 0; top: -60px; width: 100%; height: calc(100% + 520px); border: 0; background: #000; }
+      .rv3__likes { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .7rem 1rem; font-family: var(--font-body); font-size: .95rem; color: var(--sp-ink, #241a10); background: linear-gradient(160deg, rgba(248,240,218,.95), rgba(232,216,179,.6)); border-top: 1px solid rgba(201,163,92,.45); }
+      .rv3__likes svg { width: 1.05rem; height: 1.05rem; fill: #b3262f; }
+      .rv3__rev { min-width: 0; width: 100%; display: flex; }
+      .rv3__rev > .mt-8 { margin-top: 0; flex: 1; display: flex; }
+      .rv3__rev #judgeme_product_reviews { flex: 1; display: flex; flex-direction: column; max-width: none; width: 100%; }
+      .rv3__rev #judgeme_product_reviews > * { flex: 1; display: flex; flex-direction: column; }
+      .rv3__rev #judgeme_product_reviews .jm-review-widget { flex: 1; display: flex; flex-direction: column; justify-content: center; }
       @media (max-width: 899px) { .rv3 { grid-template-columns: 1fr; max-width: 24rem; gap: 1.25rem; } }
     </style>
     <div class="rv3 mt-8">
+      {%- assign likes_list = section.settings.likes_1 | append: '||' | append: section.settings.likes_2 | split: '||' -%}
       {%- for reel in reels -%}
         {%- assign reel_id = reel | strip | split: '/reel/' | last | split: '/' | first -%}
         {%- if reel_id != blank and reel contains '/reel/' -%}
+          {%- assign likes = likes_list[forloop.index0] | strip -%}
           <div class="rv3__reel">
-            <iframe src="https://www.instagram.com/reel/{{ reel_id }}/embed/" title="Customer reel {{ forloop.index }}" loading="lazy" allowfullscreen scrolling="no" allow="encrypted-media; autoplay; fullscreen"></iframe>
+            <div class="rv3__media">
+              <iframe src="https://www.instagram.com/reel/{{ reel_id }}/embed/" title="Customer reel {{ forloop.index }}" loading="lazy" allowfullscreen scrolling="no" allow="encrypted-media; autoplay; fullscreen"></iframe>
+            </div>
+            {%- if likes != blank -%}
+              <div class="rv3__likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.5 1.1 4.2 2.4h.8C12.1 6.1 13.6 5 15.6 5 19 5 21.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>{{ likes }} likes</span></div>
+            {%- endif -%}
           </div>
         {%- endif -%}
       {%- endfor -%}
@@ -61,7 +75,9 @@
   "tag": "section",
   "settings": [
     { "type": "text", "id": "reel_1", "label": "Instagram reel 1 URL", "default": "https://www.instagram.com/reel/Dcgc27kiCgE/" },
-    { "type": "text", "id": "reel_2", "label": "Instagram reel 2 URL", "default": "https://www.instagram.com/reel/Dd3QizgC1ng/" }
+    { "type": "text", "id": "reel_2", "label": "Instagram reel 2 URL", "default": "https://www.instagram.com/reel/Dd3QizgC1ng/" },
+    { "type": "text", "id": "likes_1", "label": "Reel 1 likes", "default": "21,151", "info": "Shown under the reel. Update by hand; leave blank to hide." },
+    { "type": "text", "id": "likes_2", "label": "Reel 2 likes", "default": "74" }
   ],
   "blocks": [{ "type": "@app" }]
 }
