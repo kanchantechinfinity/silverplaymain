@@ -843,3 +843,9 @@ Awaiting change requests from the user.
 
 ## 2026-12-23
 - Delivery timeline moved below both product columns (full width).
+
+## 2026-12-23
+- Lord Kuber Silver Coin set to draft (image shows Lakshmi). Redirect /products/lord-kuber-silver-coin -> / (delete when relisting).
+
+## 2026-12-23
+- Trust strip moved below "What's Inside The Box" (sections/product-box-contents.liquid).
