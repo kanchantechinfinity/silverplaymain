@@ -21,6 +21,10 @@
       .rv3__rev #judgeme_product_reviews { flex: 1; display: flex; flex-direction: column; max-width: none; width: 100%; }
       .rv3__rev #judgeme_product_reviews > * { flex: 1; display: flex; flex-direction: column; }
       .rv3__rev #judgeme_product_reviews .jm-review-widget { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      /* Judge.me renders its own empty-state line; swap the wording. */
+      .rv3__rev #judgeme_product_reviews .jm-no-reviews-state__text { font-size: 0 !important; }
+      .rv3__rev #judgeme_product_reviews .jm-no-reviews-state__text > * { display: none; }
+      .rv3__rev #judgeme_product_reviews .jm-no-reviews-state__text::after { content: "We’d Love to Hear From You."; font-size: 1.35rem; }
       @media (max-width: 899px) { .rv3 { grid-template-columns: 1fr; max-width: 24rem; gap: 1.25rem; } }
     </style>
     <div class="rv3 mt-8">
