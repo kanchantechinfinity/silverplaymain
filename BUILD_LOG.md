@@ -840,3 +840,6 @@ Awaiting change requests from the user.
 
 ## 2026-12-23
 - Product page: India delivery timeline under Add to Cart (sections/main-product.liquid): Mon-Sat business days, dispatch 2-4, delivery 3-7, holidays editable in theme editor.
+
+## 2026-12-23
+- Delivery timeline moved below both product columns (full width).

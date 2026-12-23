@@ -165,66 +165,6 @@
             {%- endif -%}
           {%- endform -%}
 
-          {%- if section.settings.eta_show != false and product.available -%}
-            <div class="sp-eta" data-eta
-                 data-d-min="{{ section.settings.eta_dispatch_min | default: 2 }}" data-d-max="{{ section.settings.eta_dispatch_max | default: 4 }}"
-                 data-a-min="{{ section.settings.eta_delivery_min | default: 3 }}" data-a-max="{{ section.settings.eta_delivery_max | default: 7 }}"
-                 data-off="{{ section.settings.eta_holidays | default: '2026-12-25,2027-01-26' | escape }}" hidden>
-              <style>
-                .sp-eta{margin-top:1.25rem;padding:1.1rem .75rem .9rem;border:1px solid rgba(138,106,46,.35);border-radius:1rem;background:rgba(255,255,255,.35);text-align:center;color:var(--sp-ink,#241a10)}
-                .sp-eta__to{margin:0 0 .9rem;font-size:.85rem;color:var(--sp-gold-deep,#8a6a2e)}
-                .sp-eta__row{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none}
-                .sp-eta__step{position:relative;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:0 .2rem}
-                .sp-eta__step+.sp-eta__step::before{content:"";position:absolute;top:1.5rem;right:calc(50% + 1.5rem);width:calc(100% - 3rem);height:1px;background:rgba(138,106,46,.55)}
-                .sp-eta__ic{width:3rem;height:3rem;border-radius:50%;border:1.5px solid var(--sp-ink,#241a10);display:grid;place-items:center}
-                .sp-eta__ic svg{width:1.3rem;height:1.3rem}
-                .sp-eta__step:last-child .sp-eta__ic{background:var(--sp-ink,#241a10);color:var(--sp-bone,#f1e9d4)}
-                .sp-eta__label{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sp-gold-deep,#8a6a2e)}
-                .sp-eta__date{font-size:.85rem;line-height:1.3}
-                .sp-eta__step:last-child .sp-eta__date{font-weight:700}
-                .sp-eta__note{margin:.9rem 0 0;padding-top:.7rem;border-top:1px solid rgba(138,106,46,.25);font-size:.78rem;opacity:.75}
-                @media(max-width:420px){.sp-eta__label{font-size:.58rem;letter-spacing:.1em}.sp-eta__date{font-size:.76rem}}
-              </style>
-              <p class="sp-eta__to">Delivering to India</p>
-              <ol class="sp-eta__row">
-                <li class="sp-eta__step">
-                  <span class="sp-eta__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
-                  <span class="sp-eta__label">Order Today</span><span class="sp-eta__date" data-eta-order></span>
-                </li>
-                <li class="sp-eta__step">
-                  <span class="sp-eta__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
-                  <span class="sp-eta__label">Dispatched</span><span class="sp-eta__date" data-eta-dispatch></span>
-                </li>
-                <li class="sp-eta__step">
-                  <span class="sp-eta__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
-                  <span class="sp-eta__label">Arrives</span><span class="sp-eta__date" data-eta-arrive></span>
-                </li>
-              </ol>
-              <p class="sp-eta__note">Delivery timelines vary from country to country.</p>
-            </div>
-            <script>
-              (function () {
-                var el = document.currentScript.previousElementSibling, a = el.dataset;
-                var off = a.off.split(',').map(function (x) { return x.trim(); });
-                var DAY = 864e5, D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-                var today = new Date(Date.now() + 198e5); /* India time (UTC+5:30), read with getUTC* */
-                function add(from, n) { /* business days: Mon-Sat, minus listed holidays */
-                  var d = new Date(from.getTime());
-                  while (n > 0) { d = new Date(d.getTime() + DAY); if (d.getUTCDay() !== 0 && off.indexOf(d.toISOString().slice(0, 10)) < 0) n--; }
-                  return d;
-                }
-                function day(d) { return D[d.getUTCDay()] + ' ' + d.getUTCDate(); }
-                function full(d) { return day(d) + ' ' + M[d.getUTCMonth()]; }
-                function range(x, y) { return (x.getUTCMonth() === y.getUTCMonth() ? day(x) : full(x)) + ' \u2013 ' + full(y); }
-                var d1 = add(today, +a.dMin), d2 = add(today, +a.dMax);
-                el.querySelector('[data-eta-order]').textContent = full(today);
-                el.querySelector('[data-eta-dispatch]').textContent = range(d1, d2);
-                el.querySelector('[data-eta-arrive]').textContent = range(add(d1, +a.aMin), add(d2, +a.aMax));
-                el.hidden = false;
-              })();
-            </script>
-          {%- endif -%}
-
           <div class="confidence">
             <h2 class="confidence__title">Shop With Confidence</h2>
             <ul class="confidence__grid">
@@ -262,6 +202,66 @@
         {% render 'product-accordion', product: product %}
       </div>
     </div>
+    {%- if section.settings.eta_show != false and product.available -%}
+      <div class="sp-eta" data-eta
+           data-d-min="{{ section.settings.eta_dispatch_min | default: 2 }}" data-d-max="{{ section.settings.eta_dispatch_max | default: 4 }}"
+           data-a-min="{{ section.settings.eta_delivery_min | default: 3 }}" data-a-max="{{ section.settings.eta_delivery_max | default: 7 }}"
+           data-off="{{ section.settings.eta_holidays | default: '2026-12-25,2027-01-26' | escape }}" hidden>
+        <style>
+          .sp-eta{margin-top:2.5rem;padding:1.75rem 1rem 1.25rem;border:1px solid rgba(138,106,46,.35);border-radius:1rem;background:rgba(255,255,255,.35);text-align:center;color:var(--sp-ink,#241a10)}
+          .sp-eta__to{margin:0 0 1.25rem;font-size:.95rem;color:var(--sp-gold-deep,#8a6a2e)}
+          .sp-eta__row{display:grid;grid-template-columns:repeat(3,1fr);max-width:62rem;margin:0 auto;padding:0;list-style:none}
+          .sp-eta__step{position:relative;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:0 .2rem}
+          .sp-eta__step+.sp-eta__step::before{content:"";position:absolute;top:1.5rem;right:calc(50% + 1.5rem);width:calc(100% - 3rem);height:1px;background:rgba(138,106,46,.55)}
+          .sp-eta__ic{width:3rem;height:3rem;border-radius:50%;border:1.5px solid var(--sp-ink,#241a10);display:grid;place-items:center}
+          .sp-eta__ic svg{width:1.3rem;height:1.3rem}
+          .sp-eta__step:last-child .sp-eta__ic{background:var(--sp-ink,#241a10);color:var(--sp-bone,#f1e9d4)}
+          .sp-eta__label{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sp-gold-deep,#8a6a2e)}
+          .sp-eta__date{font-size:.85rem;line-height:1.3}
+          .sp-eta__step:last-child .sp-eta__date{font-weight:700}
+          .sp-eta__note{max-width:62rem;margin:1.25rem auto 0;padding-top:.9rem;border-top:1px solid rgba(138,106,46,.25);font-size:.78rem;opacity:.75}
+          @media(min-width:750px){.sp-eta__label{font-size:.74rem}.sp-eta__date{font-size:1.05rem}}
+      @media(max-width:420px){.sp-eta{padding:1.25rem .5rem 1rem}.sp-eta__label{font-size:.58rem;letter-spacing:.1em}.sp-eta__date{font-size:.76rem}}
+        </style>
+        <p class="sp-eta__to">Delivering to India</p>
+        <ol class="sp-eta__row">
+          <li class="sp-eta__step">
+            <span class="sp-eta__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+            <span class="sp-eta__label">Order Today</span><span class="sp-eta__date" data-eta-order></span>
+          </li>
+          <li class="sp-eta__step">
+            <span class="sp-eta__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+            <span class="sp-eta__label">Dispatched</span><span class="sp-eta__date" data-eta-dispatch></span>
+          </li>
+          <li class="sp-eta__step">
+            <span class="sp-eta__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
+            <span class="sp-eta__label">Arrives</span><span class="sp-eta__date" data-eta-arrive></span>
+          </li>
+        </ol>
+        <p class="sp-eta__note">Delivery timelines vary from country to country.</p>
+      </div>
+      <script>
+        (function () {
+          var el = document.currentScript.previousElementSibling, a = el.dataset;
+          var off = a.off.split(',').map(function (x) { return x.trim(); });
+          var DAY = 864e5, D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          var today = new Date(Date.now() + 198e5); /* India time (UTC+5:30), read with getUTC* */
+          function add(from, n) { /* business days: Mon-Sat, minus listed holidays */
+            var d = new Date(from.getTime());
+            while (n > 0) { d = new Date(d.getTime() + DAY); if (d.getUTCDay() !== 0 && off.indexOf(d.toISOString().slice(0, 10)) < 0) n--; }
+            return d;
+          }
+          function day(d) { return D[d.getUTCDay()] + ' ' + d.getUTCDate(); }
+          function full(d) { return day(d) + ' ' + M[d.getUTCMonth()]; }
+          function range(x, y) { return (x.getUTCMonth() === y.getUTCMonth() ? day(x) : full(x)) + ' \u2013 ' + full(y); }
+          var d1 = add(today, +a.dMin), d2 = add(today, +a.dMax);
+          el.querySelector('[data-eta-order]').textContent = full(today);
+          el.querySelector('[data-eta-dispatch]').textContent = range(d1, d2);
+          el.querySelector('[data-eta-arrive]').textContent = range(add(d1, +a.aMin), add(d2, +a.aMax));
+          el.hidden = false;
+        })();
+      </script>
+    {%- endif -%}
   </div>
 </div>
 {%- endif -%}
