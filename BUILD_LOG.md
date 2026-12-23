@@ -834,3 +834,9 @@ Awaiting change requests from the user.
 
 ## 2026-12-23
 - Fixed footer links "Shipping Policy" and "Returns & Refunds" (were "#"): Shopify "Footer menu" now points to /pages/shipping and /pages/returns. Admin change, no code.
+
+## 2026-12-23
+- Product reviews card: empty-state text now "We’d Love to Hear From You." (CSS override of Judge.me text in sections/product-reviews.liquid). Pushed 3d00d1b.
+
+## 2026-12-23
+- Product page: India delivery timeline under Add to Cart (sections/main-product.liquid): Mon-Sat business days, dispatch 2-4, delivery 3-7, holidays editable in theme editor.
